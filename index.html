@@ -1788,7 +1788,7 @@ And some got home, but damn it took them long enough!
                     <p><strong>First Skin Shed:</strong> Roadstrum announces that he has "shucked a skin like a yearly snake"—the first shedding of the "onion self" motif that will recur throughout the novel. This is "Young Soldier the First Time."</p>
                     <p><strong>Planetfall:</strong> The hornets arrive at Lotophage. Roadstrum tries to approach from the morning side but fails—the planet exists only in afternoon.</p>
                     <p><strong>The Dungeon:</strong> Birdsong and Fairfeather are imprisoned for ugliness. Only beautiful persons are allowed Lotophage's pleasures.</p>
-                    <p><strong>The Sleepy Sailor:</strong> The men sink into pleasure at this tavern. Roadstrum has a plaque made: "Great Roadstrum loused around here."</p>
+                    <p id="sleepy-sailor"><strong>The Sleepy Sailor:</strong> The men sink into pleasure at this tavern. Roadstrum has a plaque made: "Great Roadstrum loused around here."</p>
                     <p><strong>Ecstasy Chips:</strong> The Lotophagians serve the men chips rendered from earlier visitors. Crewman Oldfellow remarks that they remind him of Crewman Bigbender—because they <em>are</em> Crewman Bigbender.</p>
                     <p><strong>Margaret's Warnings:</strong> The houri repeatedly gives the lobster parable: "To boil a lobster, one takes first a lobster... one puts it in cold water... one very very slowly brings it to a boil..."</p>
                     <p><strong>The Awakening:</strong> Roadstrum, "one man in a million," rears up "like a great bear coming out of hibernation on Saint Casimir's Day" and begins kicking men awake.</p>
@@ -3219,7 +3219,7 @@ This mithermenic of a new mythology.
 
                     <h2>The Captains</h2>
                     
-                    <h3>Captain Roadstrum</h3>
+                    <h3 id="captain-roadstrum">Captain Roadstrum</h3>
                     <p><strong>Also called:</strong> Great Road-Storm, Alley-Sally (in retold legends), Roadsty (by Penny)</p>
                     <p><strong>Home:</strong> Big Tulsa, Capital of World</p>
                     <p><strong>Family:</strong> Wife Penny, son Tele-Max</p>
@@ -3273,7 +3273,7 @@ This mithermenic of a new mythology.
                     <h3>Crewman Fairfeather</h3>
                     <p>Fellow ugly to Birdsong. Shares his dungeon sentence on Lotophage and his transformation to gianthood on Lamos. Remains among the Laestrygonians.</p>
 
-                    <h3>Crewman Bramble</h3>
+                    <h3 id="crewman-bramble">Crewman Bramble</h3>
                     <p>"The smartest of them"—the nearest thing to an intelligent man in the party. Makes the dies for numbering the space-cattle. Reads music scores without needing to hear the sound. Invents the Mumuckey mustard solution for landing on Yellow Dog. Identifies the sherlocker tracking them.</p>
                     <p><strong>Animal form (Ch. VI):</strong> Fox—"always too much of a fox to be taken and eaten."</p>
                     <p><strong>Death and survival:</strong> Listed among those eaten by the Polyphemians (Ch. V), but reappears in Chapter VI. "The trick by which he evaded it will not be given here."</p>
@@ -4612,7 +4612,29 @@ Make no mistake, this only seems
             initMobileMenu();
             initXrefLinks();
             initAudioPlayer();
+            openGuidePassage();
+            window.addEventListener('hashchange', openGuidePassage);
         });
+
+        function openGuidePassage() {
+            if (!location.hash) return;
+            let key;
+            try { key = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+            const target = document.getElementById(key);
+            const section = target?.closest('.content-section');
+            if (!section) return;
+            navigateTo(section.id);
+            document.querySelectorAll('.nav-item[data-target]').forEach(link => {
+                link.classList.toggle('active', link.dataset.target === section.id);
+            });
+            if (target === section) return;
+            const position = () => {
+                const bar = document.querySelector('.top-bar');
+                const offset = (bar?.offsetHeight || 0) + 18;
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'instant' });
+            };
+            requestAnimationFrame(position);
+        }
 
         // ========================================
         // AUDIO PLAYER
