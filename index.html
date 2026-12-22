@@ -77,9 +77,9 @@
             --text-muted: #908c84;
             --text-faint: #706c64;
             
-            --accent: #c45050;
-            --accent-light: #d46a6a;
-            --accent-dark: #a03030;
+            --accent: #eb8882;
+            --accent-light: #f5aaa4;
+            --accent-dark: #e8817a;
             --accent-muted: #9a6868;
             
             --gold: #b09070;
@@ -440,6 +440,7 @@
         /* === MAIN CONTENT === */
         .main-content {
             flex: 1;
+            min-width: 0;
             margin-left: 280px;
             min-height: 100vh;
         }
@@ -500,6 +501,7 @@
         .search-container {
             position: relative;
             flex: 1;
+            min-width: 0;
             max-width: 400px;
         }
 
@@ -563,6 +565,11 @@
 
         .content-section {
             display: none;
+            overflow-wrap: anywhere;
+        }
+
+        .content-section [id] {
+            scroll-margin-top: 5.5rem;
         }
 
         .content-section.active {
@@ -635,6 +642,7 @@
         /* === DATA TABLES === */
         .table-container {
             overflow-x: auto;
+            overflow-wrap: normal;
             margin: 1.5rem 0;
         }
 
@@ -957,11 +965,18 @@
         }
 
         .search-result-item {
+            display: block;
+            width: 100%;
+            background: transparent;
+            text-align: left;
+            font: inherit;
+            border: 0;
             padding: 0.6rem 1rem;
             cursor: pointer;
             border-bottom: 1px solid var(--border-light);
         }
 
+        .search-result-item:focus-visible,
         .search-result-item:hover {
             background: var(--bg-secondary);
         }
@@ -1066,6 +1081,10 @@
 
             .verse-block {
                 padding: 1rem 1.25rem;
+            }
+
+            .search-input {
+                font-size: 1rem;
             }
 
             .top-bar {
@@ -1202,7 +1221,7 @@
             <header class="top-bar">
                 <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
                 <div class="search-container">
-                    <input type="text" class="search-input" id="searchInput" placeholder="Search the codex...">
+                    <input type="text" class="search-input" id="searchInput" aria-label="Search the guide" placeholder="Search the codex...">
                     <div class="search-results" id="searchResults"></div>
                 </div>
                 <div class="top-bar-controls">
@@ -1248,10 +1267,11 @@
                         <p><strong>Paired with:</strong> <em>Pity About Earth</em> by Ernest Hill</p>
                         <p><strong>Cover &amp; Interior Sketches:</strong> Vaughn Bodé</p>
                         <p><strong>Length:</strong> Approximately 45,000 words (8 chapters)</p>
+                        <p>Page references to <em>Space Chantey</em> follow the 1968 Ace edition.</p>
                     </div>
 
                     <h2>Roadstrum </h2>
-                    <p>Captain Roadstrum, Margaret the Houri, and other characters from <em>Space Chantey</em> appear in several related Lafferty stories.</p>
+                    <p><a href="#captain-roadstrum">Captain Roadstrum</a>, Margaret the Houri, and other characters from <em>Space Chantey</em> appear in several related Lafferty stories.</p>
                     
                     <div class="table-container">
                         <table class="data-table">
@@ -1311,7 +1331,7 @@
                     <div class="verse-block">
                         <div class="verse-content">
 We give you here, Good Spheres and Cool-Boy Conicals,
-And pinnacled and parts impossible
+And perils pinnacled and parts impossible
 And every word of it the sworn-on Gosipel.
 
 Lend ear while things incredible we bring about
@@ -1337,15 +1357,15 @@ And some got home, but damn it took them long enough!
                     <h2>II. Lamos</h2>
                     <p>Both hornets are damaged from their time on Lotophage. They limp to Lamos, a heavy-gravity world inhabited by Groll's Trolls—giants who speak something between Old Norse and Icelandic. The giants call their world Valhal.</p>
                     <p>The giants are hospitable in their terrible way: they feed the men an enormous breakfast and then hunt them down and kill them in glorious battle. But this is Valhalla—heroes who die in battle are reborn each morning to fight again. Crewmen Birdsong and Fairfeather, throwing themselves into combat with wholehearted joy, become giants themselves.</p>
-                    <p>The boy Hondstarfer, a young giant who is "mechanically inclined," repairs the hornets using stone hammers. When Roadstrum and the surviving men attempt to leave, the giants exact a price: they cut out every man's tongue to ensure they never reveal how much fun Valhalla really is. The men escape, bleeding and green, and craft false tongues to replace what they have lost.</p>
+                    <p>Hondstarfer, Bjorn’s son, repairs the hornets with a stone hammer the men mistook for a tree. Roadstrum refuses a second breakfast. Before he can leave, the giants cut out his tongue and require him to promise in writing that he will never tell anyone how much fun he had on Lamos.</p>
 
                     <h2>III. The Clashing Rocks</h2>
                     <p>Lost in space, the hornets enter "the rocks wandering"—a thick asteroid belt that proves to be something stranger than asteroids. The rocks multiply, snort, and stampede. They are the sacred cattle of the sun, and the men—seized by ancestral compulsion—rope a calf-rock, kill it, and roast it over space-primus fires.</p>
-                    <p>For this sacrilege, a black sun begins to age them rapidly. Deep John dies at extended old age. The crewmen wither. Roadstrum himself turns a hundred, then a hundred and twenty. Only Margaret, who is not quite human, remains unaffected.</p>
-                    <p>At the last moment, Roadstrum pushes the "Dong button"—a device Hondstarfer installed during the repairs—which reverses time itself. The men regurgitate the sacred beef, reassemble the calf-rock, and back out of the entire episode. They emerge at the exact moment they entered, having lost no time at all.</p>
+                    <p>As the hornets fall toward a black sun, the men live out their lifetimes in a few hours. Roadstrum finds his right eye in his pocket. Margaret, who is approaching twenty or twenty-one, bakes him a cake for his hundredth birthday.</p>
+                    <p>Roadstrum asks Margaret to leave him in peace. The word “peace” rouses him. He presses the Dong button Hondstarfer installed in his hornet. Margaret presses its mate in the other. Time runs backward. The dead come to life, the men put the calf back together, and the hornets back out of the rocks.</p>
 
                     <h2>IV. Roulettenwelt and the Siren-Zo</h2>
-                    <p>On Roulettenwelt, the gamblers' world, Roadstrum discovers that the Dong button lets him replay any bet until he wins. He takes on the greatest gamblers in the universe—Johnny Greeneyes, Pyotr Igrokovitch, Sammy the Snake—and wins a thousand worlds. Then he visits the men's room, leaving the Dong button in the hornet. A crafty attendant challenges him to double-or-nothing. Roadstrum loses everything, including the thousand worlds and twenty-four more he must somehow acquire.</p>
+                    <p>On Roulettenwelt, Roadstrum uses the Dong button to replay his bets until he owns a thousand worlds. He sends Bramble back to the hornet with the button and goes to the men’s room. The attendant asks for a Chancel. Roadstrum offers double or nothing and leaves owing the attendant twenty-four worlds in addition to the thousand he has just lost.</p>
                     <p>On Kentron-Kosmon, the exact center of the universe (according to its own plaque), the men encounter Atlas—a big, good-natured fellow who literally keeps everything going by observing it. On a nearby world, they find the Siren-Zo: a singing mountain that lures men to their deaths with an incomplete melody. The men climb into its maw and kill it from within, finally hearing the missing note as the creature dies.</p>
 
                     <h2>V. Polyphemia</h2>
@@ -1382,7 +1402,7 @@ And some got home, but damn it took them long enough!
                             <div class="info-card-icon">⚓</div>
                             <div class="info-card-title">Central Figures</div>
                         </div>
-                        <p><strong>Roadstrum</strong> = Odysseus (the name "Road-Storm" echoes the etymology of Odysseus as "man of suffering" or "man of the road")</p>
+                        <p><strong><a href="#captain-roadstrum">Roadstrum</a></strong> = Odysseus. In the opening lines of the chantey he is Road-Storm (5).</p>
                         <p><strong>Penny</strong> = Penelope (faithful wife beset by suitors)</p>
                         <p><strong>Tele-Max</strong> = Telemachus (the son left behind)</p>
                         <p><strong>World</strong> = Ithaca (the home longed for)</p>
@@ -1497,9 +1517,10 @@ And some got home, but damn it took them long enough!
                     <p>Lafferty's Aeaea turns men into various animals through "total subjectivity"—if she sees them as animals, they become animals. There is no moly, no divine protection. Instead, Roadstrum realizes that to escape they must become <em>real</em> animals rather than Aeaea's toy versions.</p>
                     <p><strong>Lafferty's Twist:</strong> The men kill Circe. In Homer, she is a helper who gives Odysseus crucial advice; in Lafferty, she is torn apart by the men she has transformed. This is the "Songstress Murder" that makes them outlaws.</p>
 
-                    <h3>Chapter VII: Guimbarde Town — No Direct Parallel</h3>
-                    <p><strong>Homeric Source:</strong> None (Lafferty's invention)</p>
-                    <p>The High Liars Club has no Homeric counterpart. It represents Lafferty's meditation on storytelling itself—the epic as a club where only the best tall tales qualify for membership.</p>
+                    <h3 id="roadstrum-demodocus">Chapter VII. Guimbarde Town and the Song of Demodocus</h3>
+                    <p><strong>Homeric parallel.</strong> <em>Odyssey</em> VIII.487–531.</p>
+                    <p>Odysseus tells Demodocus that he sings of the sufferings of the Achaeans as though he had been there himself or had heard the story from someone who had. He asks for the song of the wooden horse. Odysseus was inside it.</p>
+                    <p>At the <a href="#alley-sally">High Liars Club</a> a colonel tells of the six-day war in Wamtangle. Roadstrum was there and knows how much the colonel has improved the story. “Oh, if I could only have been there!” (108–9).</p>
 
                     <h3>Chapter VII (continued): Hellpepper Planet — The Underworld</h3>
                     <p><strong>Homeric Source:</strong> <em>Odyssey</em> XI (the Nekuia)</p>
@@ -1507,16 +1528,16 @@ And some got home, but damn it took them long enough!
                     <p>Lafferty's Hell is a disappointment—cramped, bureaucratic, and second-rate. Tiresias ("Blinky") is a petty judge. The tortures exist but are miniaturized to fit. The men break out, the first ever to do so, simply because their expectations were too high for such a mean establishment.</p>
                     <p><strong>Lafferty's Twist:</strong> Hell fails to meet heroic standards. The underworld is not awesome but inadequate.</p>
 
-                    <h3>Chapter VIII: World — The Homecoming</h3>
+                    <h3 id="homecoming-odyssey">Chapter VIII: World — The Homecoming</h3>
                     <p><strong>Homeric Source:</strong> <em>Odyssey</em> XIII–XXIV</p>
                     <p>Homer devotes nearly half his epic to the homecoming: Odysseus's disguised return, the recognition scenes, the slaughter of the suitors, the reunion with Penelope. Lafferty compresses this to a few pages.</p>
-                    <p>Roadstrum comes home, finds suitors, kills them. But where Homer ends with the hero restored to his kingdom, Lafferty's Roadstrum cannot accept peace. He erupts out of his house and summons a new crew. The epic refuses to end.</p>
-                    <p><strong>Lafferty's Twist:</strong> The final inversion. Odysseus's goal throughout is to reach home; having reached it, Roadstrum rejects it. Peace is not for such as he. The voyage is the meaning, not the destination.</p>
+                    <p>Odysseus has another journey to make. He tells Penelope that Tiresias has ordered him to carry an oar inland until someone mistakes it for a winnowing shovel. There he must sacrifice to Poseidon and then return home (<em>Odyssey</em> XXIII.248–84).</p>
+                    <p>Odysseus tells Penelope how little he relishes the prospect of another journey. What appalls Roadstrum is the prospect that he may have finished traveling (122–23).</p>
 
                     <h2>Episodes Omitted or Transformed</h2>
                     <p>Several major Homeric episodes are absent or barely referenced in <em>Space Chantey</em>:</p>
                     <p><strong>Calypso:</strong> The nymph who keeps Odysseus for seven years has no direct counterpart. Margaret the houri may be a faint echo—an immortal woman who joins the voyage—but she is a companion rather than a captor.</p>
-                    <p><strong>Nausicaa and the Phaeacians:</strong> The civilized hosts who help Odysseus home are absent. There is no equivalent to Odysseus's telling of his tale at Alcinous's court.</p>
+                    <p><strong>Nausicaa and the Phaeacians.</strong> No Phaeacian ship carries Roadstrum home. One incident at the court of Alcinous has a <a href="#roadstrum-demodocus">parallel in Guimbarde Town</a>.</p>
                     <p><strong>Scylla and Charybdis:</strong> The famous choice between monsters is not present, though the Clashing Rocks chapter gestures toward maritime hazards.</p>
                     <p><strong>The Bow Contest:</strong> Odysseus proves himself by stringing his great bow and shooting through twelve axe-heads. Roadstrum's son mentions this as family legend ("You impressed them by shooting an arrow through twelve holes"), but Roadstrum doesn't remember what an arrow is.</p>
 
@@ -1765,7 +1786,7 @@ And some got home, but damn it took them long enough!
                         <div class="verse-title">The Lay of Road-Storm from the ancient Chronicles</div>
                         <div class="verse-content">
 We give you here, Good Spheres and Cool-Boy Conicals,
-And pinnacled and parts impossible
+And perils pinnacled and parts impossible
 And every word of it the sworn-on Gosipel.
 
 Lend ear while things incredible we bring about
@@ -1795,7 +1816,7 @@ And some got home, but damn it took them long enough!
                     <p><strong>The Escape:</strong> Birdsong and Fairfeather are released from the dungeon when two even uglier men arrive. The survivors pile into two hornets and escape. On Lotophage, it is still afternoon of the same day.</p>
 
                     <h2>Characters Introduced</h2>
-                    <p><strong>Captain Roadstrum:</strong> "As plain a man as ever lived," commander of the lead hornet and protagonist of the epic. First appears saying he wants to go home—but could be talked into something else.</p>
+                    <p><strong><a href="#captain-roadstrum">Captain Roadstrum.</a></strong> The captain of the lead hornet proposes that the men go directly home. Puckett takes the hint and suggests Lotophage (6).</p>
                     <p><strong>Captain Puckett:</strong> Roadstrum's fellow captain from World, who suggests the Lotophage detour. Commands the second hornet.</p>
                     <p><strong>Captains Dempster, Silkey, Kitterman:</strong> Other hornet captains. Silkey "knew how to put the needle" into Dempster.</p>
                     <p><strong>The Nameless Captain:</strong> The sixth captain who goes directly home. "He shall be nameless, he shall be nameless forever."</p>
@@ -1833,7 +1854,7 @@ And some got home, but damn it took them long enough!
 
                     <h2>Thematic Notes</h2>
                     <p><strong>The Mythology Filter:</strong> The chapter opens with Lafferty's manifesto on epic and mythology. "The deeds were too bright to be viewed direct. They could only be sung by a bard gone blind from viewing suns that were suns." This frames the entire novel as filtered through the epic tradition.</p>
-                    <p><strong>The Onion Self:</strong> Roadstrum introduces the image of himself as an onion shedding layers. This first skin is "Young Soldier the First Time"—the naive warrior identity he leaves behind on Lotophage.</p>
+                    <p><strong>The onion.</strong> The sixth captain and his men have just returned to barracks to await clearance for the flight home. As the other five crews set out for Lotophage, Roadstrum sheds the first layer of his onion, “Young Soldier the First Time” (7).</p>
                     <p><strong>Pleasure vs. Motion:</strong> Lotophage represents the temptation of stasis—perfect pleasure without effort or risk. The men who stay become literally consumed by it. Roadstrum's ability to leave marks him as exceptional.</p>
                     <p><strong>The Nameless:</strong> The captain who goes directly home is denied a name in the epic. Lafferty suggests that choosing safety over adventure erases one from the heroic record.</p>
                 </section>
@@ -1842,7 +1863,7 @@ And some got home, but damn it took them long enough!
                 <section id="chapter-2" class="content-section">
                     <h1><span class="accent">Chapter II</span></h1>
                     <h2 style="border: none; margin-top: 0; padding: 0;">Lamos</h2>
-                    <p class="lead">The Laestrygonians—giants who cut out tongues for souvenirs, where heroes die gloriously every day.</p>
+                    <p class="lead">On Lamos the heroes must all be dead by sundown and up again for breakfast.</p>
                     
                     <div class="verse-block">
                         <div class="verse-title">Epigraph</div>
@@ -1868,19 +1889,19 @@ And couch the tale in shaggy-people canticles.
                     <h2>Summary</h2>
                     <p>Both hornets are "near inoperative"—sluggish since Lotophage. Puckett's craft is failing; Roadstrum's is nearly as bad. The only world they can reach is Lamos, a heavy-gravity primitive world inhabited by "Groll's Trolls"—giants speaking something between Old Norse and Icelandic. The men psyche-learn the language during their fifteen-minute descent and crash-land hard.</p>
                     <p>The giants, led by Bjorn, are hospitable in their terrifying way. They invite the men to "the big breakfast"—whole roasted bulls—and then to "the big fight" where all must die before sundown. Stone slabs fly through the air on the "static-repulsion principle" (the giants' science, far beyond electromagnetic technology). The men fight gloriously and are slaughtered.</p>
-                    <p>But this is Valhal—Valhalla. Heroes who die in battle are reborn each morning. The cycle repeats: breakfast, battle, death, rebirth. Crewmen Birdsong and Fairfeather, throwing themselves into combat wholeheartedly, become giants. Roadstrum and Puckett, who held mental reservations, remain human-sized.</p>
-                    <p>Margaret the houri reforms the daily schedule, demanding "one hour for the women." The boy Hondstarfer repairs the hornets with stone hammers. When the men attempt to leave, the giants exact their price: they cut out every man's tongue to ensure the secret of Valhalla's pleasures is never told. Bleeding and speechless, the men escape to craft false tongues and fly on.</p>
+                    <p>On Lamos the dead get up in time for breakfast. Birdsong and Fairfeather wake as giants. Roadstrum, a giant himself when he died, now comes no higher than Birdsong’s lower ribs (33–35).</p>
+                    <p>Margaret smashes the sundial to make time for the women. Hondstarfer repairs the hornets. Roadstrum decides to try them before the next battle. Bjorn requires a promise of silence about the pleasures of Lamos.</p>
 
                     <h2>Key Events</h2>
                     <p><strong>The Crash:</strong> Both hornets make a brutal landing on high-gravity Lamos. "It knocked everybody out, cracked ribs and clavicles, ruptured lungs and diaphragms, and filled everybody with blood in mouth, nose, and ear."</p>
                     <p><strong>Meeting the Giants:</strong> Bjorn and his fellows surround the crash site. The men do not reach to the giants' navels. Margaret speaks to them in Old Norse.</p>
                     <p><strong>The Flying Stone Slabs:</strong> The giants' transportation—stone slabs that fly on the "static-repulsion principle," steered by rubbing felt-booted feet on them. Crewman Bramble declares it impossible; the boy Hondstarfer explains the supreme scientific law: "Like charges repel."</p>
                     <p><strong>The Big Breakfast:</strong> The giants feast on whole roast bulls, skinned bare-handed and speared on pikes held up to the "little sun" (a captured asteroid that serves as an interior light source). The men cannot eat a whole bull each.</p>
-                    <p><strong>The Daily Battle:</strong> All fight to the death before sundown. This is Valhalla's eternal combat. The battles are described in detail—Roadstrum afflicted with "the heroes' disease" (a fever that strikes every third day at sundown) fights Bjorn in aerial combat on stone slabs. Both die, transfixed on each other's spears.</p>
+                    <p><strong>The daily battle.</strong> All must be dead by sundown. Bjorn has just killed Puckett. Roadstrum proposes to wait him out. An attack of <a href="#heroes-disease">the heroes’ disease</a> intervenes (32–33).</p>
                     <p><strong>Resurrection:</strong> "Come to the breakfast!" The dead awaken. The cycle continues. Birdsong and Fairfeather have become giants; others remain human.</p>
                     <p><strong>Margaret's Reform:</strong> She smashes the sundial and demands time for women. "There has to be time for the women."</p>
-                    <p><strong>Hondstarfer's Repairs:</strong> The giants' mechanically-inclined boy fixes both hornets with stone hammers—one of them has buckskin for "the fine work." He removes the main drives ("I couldn't see any use for a lot of that stuff") but claims the ships will fly. One will work perfectly; one will break down again later.</p>
-                    <p><strong>The Tongue-Cutting:</strong> The giants will not let the men leave without insurance: every tongue is cut out, "roots and all." The men write in their own blood that they will never tell anyone how much fun Valhalla is. They escape, gagging and green.</p>
+                    <p><strong>Hondstarfer’s repairs.</strong> The boy takes out the main drives and predicts that one hornet will fly forever and the other will break down. The seven stone hammers proved too small. He had to fetch the one the men mistook for a tree (36).</p>
+                    <p><strong>The pledge.</strong> Roadstrum promises to keep the secret. The giants cut out his tongue. Bjorn then has him write the promise in his own blood (37–38).</p>
 
                     <h2>The Battle: Phase by Phase</h2>
                     <p>The daily combat on Lamos unfolds in distinct tactical phases as the crew adapts to fighting giants on flying stone slabs.</p>
@@ -1920,7 +1941,7 @@ And couch the tale in shaggy-people canticles.
                                 </tr>
                                 <tr>
                                     <td><strong>7. Final Confrontation<br>(Aristeia)</strong></td>
-                                    <td>Only Roadstrum and Puckett remain. Puckett faces Bjorn in a heroic last stand and dies. Roadstrum takes on Bjorn in an aerial duel. Both heroes die in a mutual kill, transfixed on each other's spears as they fall from the sky.</td>
+                                    <td>After Bjorn kills Puckett, Roadstrum pulls the spear from Puckett’s body. He and Bjorn ride their stone slabs high enough to catch the last of the sun. Each runs the other through (32–33).</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1928,20 +1949,20 @@ And couch the tale in shaggy-people canticles.
 
                     <h2>Characters Introduced</h2>
                     <p><strong>Bjorn:</strong> Leader of the Laestrygonian giants. "A voice that sounded as though he had great boulders grinding around in his gizzard." Fights Roadstrum in the climactic aerial duel and laughs as he dies.</p>
-                    <p><strong>Hondstarfer:</strong> Bjorn's "little boy" (a meter taller than Roadstrum). "Mechanically inclined"—repairs the hornets with stone hammers. Later travels to World via time machine to become an old-time railroad hobo. A "seminal genius" who will reappear in Chapter VIII.</p>
+                    <p><strong>Hondstarfer.</strong> Bjorn’s mechanically inclined son. He repairs both hornets and asks Deep John how to become a hobo (36).</p>
                     <p><strong>Hross, Hjortun, Fjall, Kubbur, Blath, Hrekkur:</strong> Other Laestrygonian giants with appropriately Norse names.</p>
                     <p><strong>The Laestrygonian Women:</strong> "Dame elephants rather"—large, almost shapeless, "smiling and mysterious and ineffably wild." Crewmen Birdsong and Fairfeather are attracted to them.</p>
 
                     <h2>Characters Developed</h2>
                     <p><strong>Crewman Birdsong:</strong> Reveals his capacity for transformation—throws himself into battle wholeheartedly and becomes a giant.</p>
                     <p><strong>Crewman Fairfeather:</strong> Follows Birdsong's path to gianthood. Both remain on Lamos.</p>
-                    <p><strong>Roadstrum:</strong> First mention of "the heroes' disease"—an infection caught during the war that produces heroic fever every third day at sundown. It makes him do rash things.</p>
+                    <p><strong>Roadstrum.</strong> He caught the heroes’ disease during the war. A chill and a sudden fever usually come on every third day about sundown (33).</p>
                     <p><strong>Margaret:</strong> Shows her assertiveness, demanding reform of the Valhalla schedule. "You are going to have to find one hour every day for [the women]."</p>
 
                     <h2>Homeric Parallels</h2>
                     <p>The episode draws on <em>Odyssey</em> X.80–132, where the Laestrygonians are cannibal giants who destroy eleven of Odysseus's twelve ships. In Homer, they throw boulders; in Lafferty, they fight with spears in honorable (if fatal) combat.</p>
                     <p>Lafferty transforms the episode by combining the Laestrygonians with Valhalla—the Norse afterlife where warriors feast and fight eternally. This is a distinctly non-Homeric addition, grafting Germanic mythology onto the Greek framework.</p>
-                    <p>The tongue-cutting has no Homeric source but serves as Lafferty's grotesque variation on the "oath of silence" motif—the men cannot reveal what they have experienced because they literally cannot speak.</p>
+                    <p>Bjorn fears that if word of the pleasures of Valhalla gets out, the place will be overrun with amateurs (37).</p>
 
                     <h2>Notable Passages</h2>
                     <div class="quote-block">
@@ -1970,10 +1991,10 @@ And couch the tale in shaggy-people canticles.
                     <p>Roadstrum's reflection as he prepares to leave.</p>
 
                     <h2>Thematic Notes</h2>
-                    <p><strong>The Heroes' Disease:</strong> Roadstrum's heroic fever is presented as an actual infection—something he "caught" during the war. It suggests that heroism is not a choice but a compulsion, a sickness that takes over at predictable intervals.</p>
-                    <p><strong>Transformation Through Commitment:</strong> Birdsong and Fairfeather become giants by throwing themselves into battle "with a happy howling heart." Roadstrum and the others, who held "mental reservations," remain human. Full commitment to the heroic life transforms one literally.</p>
-                    <p><strong>The Price of Experience:</strong> The tongue-cutting is Lafferty's darkest image of the cost of adventure. The men have seen Valhalla; they can never speak of it. Their false tongues will trigger "False tongue" warnings on their communicators for the rest of the novel.</p>
-                    <p><strong>Second Skin Shed:</strong> The chapter ends with another layer sloughed: "One gives up giantizing most regretfully." Roadstrum could have stayed and become a giant; he chose motion over transformation.</p>
+                    <p id="heroes-disease"><strong>The heroes’ disease.</strong> “A hero I am not, Bjorn,” Roadstrum tells the giant. He has always taken precautions against doing anything rash while the fever is on him. This is the third day, the sun is setting, and for once he has taken no precautions (33).</p>
+                    <p><strong>Becoming a giant.</strong> Birdsong suspects that Roadstrum went into battle with “mental reservations” (35). Roadstrum has his own account of the matter. “I was a giant for my moment. I can be one again if I’m called on to be” (37).</p>
+                    <p><strong>The false tongues.</strong> The men make themselves new tongues. In <a href="#chapter-3">Chapter III</a> the communicators warn against almost every speaker on either hornet. Roadstrum finally orders Bramble to dismantle the safeguard. He promptly hears a voice he mistakes for Puckett’s (40–43).</p>
+                    <p><strong>Leaving Lamos.</strong> Birdsong and Fairfeather stay. The chantey records what it cost Roadstrum to leave. “One gives up giantizing most regretfully” (38).</p>
 
                     <h2>Technical Notes</h2>
                     <p><strong>The Static-Repulsion Principle:</strong> Lamos is a dry, metal-free world of pure flint. Stone slabs fly by repelling the planet's surface—a science "so far beyond" electromagnetic technology that it seems like magic.</p>
@@ -2012,8 +2033,8 @@ And rather lost themselves about that time of it.
                     <p>Lost in space, the hornets enter "the rocks wandering"—a thick asteroid belt moving at respectable speed. The rocks are rounded, gray, about the size of hornets, and "thickly clustered, one every thousand meters or so." The men ride on them, but something is wrong: the rocks have eyes "like a buffalo calf," and they multiply when no one is looking.</p>
                     <p>The communicators now constantly warn "False tongue" whenever the men speak—their manufactured tongues trigger the security sensor. Only Deep John, who escaped the Laestrygonians' knife, has a "civil tongue" in his head. Margaret's tongue also triggers the warning; the machine reads her as "something not quite human."</p>
                     <p>The rocks begin to snort, bawl, and trample. They are stampeding. The men, seized by ancestral compulsion, find themselves making running loops in ropes. At a fork in the path—Dobie's Hole or the Vortex—they take the Vortex. They rope a "calf-rock," break its neck, and roast it over space-primus fires. The meat smells like buffalo.</p>
-                    <p>For this sacrilege against the sacred cattle of the sun, a black sun begins to age them. Deep John dies of old age. Crewman Oldfellow turns ancient. Roadstrum himself reaches one hundred, then one hundred and twenty. Margaret, unaffected, bakes him a birthday cake.</p>
-                    <p>At the last moment, Roadstrum pushes the "Dong button"—a device Hondstarfer installed. It reverses time. The men regurgitate the sacred beef (unpleasant in reverse), reassemble the calf-rock, and back out of the entire episode. They emerge at the exact moment they entered, having lost no time.</p>
+                    <p>The men age as they fall toward a black sun. Ursley loses three fingers. Roadstrum finds his right eye in his pocket. Clamdigger thinks the men are suffering the injuries they would have sustained in the ordinary course of their lives (46).</p>
+                    <p>Margaret bakes Roadstrum a cake for his hundredth birthday. By the time he finishes it he is at least 108. At 120 he presses the Dong button. Margaret goes over to Puckett’s hornet and presses the other one. Time runs backward (48–49).</p>
 
                     <figure class="chapter-figure">
                         <img src="assets/seo/84499111b26a49f2c4f43851cf729b41928172ee4b73917b2f90a661d7816e58.webp" alt="The sacred cattle of the sun, disguised as asteroids in the rocks wandering">
@@ -2026,14 +2047,15 @@ And rather lost themselves about that time of it.
                     <p><strong>The Stampede:</strong> The rocks begin snorting, bawling, trampling—a cosmic cattle stampede. The men instinctively make lasso loops. "The name of it is stampede," Deep John says.</p>
                     <p><strong>The Fork:</strong> Two possible exits from the rock-belt: Dobie's Hole (safe) or the Vortex (deadly). They take the Vortex.</p>
                     <p><strong>Roping the Calf:</strong> Crewmen Crabgrass and Clamdigger go for a small rock's horns. They rope it, drag it aside, kill it, and roast it. "The horns and the hooves to Captain Roadstrum, and the fat of the hump to Captain Puckett."</p>
-                    <p><strong>The Curse:</strong> Puckett, possessed by the black sun, tells Roadstrum they must fly into the sun and be consumed for their sacrilege. The aging begins—rapidly. Deep John dies at extended old age. Roadstrum reaches one hundred.</p>
-                    <p><strong>Margaret's Birthday Cake:</strong> "Happy birthday, Captain Roadstrum... You just turned a hundred."</p>
-                    <p><strong>The Dong Button:</strong> Roadstrum pushes the button Hondstarfer installed. "Wrong prong, bong gong," says its instruction plate. Time reverses. The equivalent-day recorder runs backwards.</p>
-                    <p><strong>The Reversal:</strong> The men come back to life, regurgitate the meat, reassemble the calf. "Certain bodily functions are unusual and almost unpleasant when done in reverse." They exit through Dobie's Hole instead of the Vortex.</p>
+                    <p><strong>The voice on the communicator.</strong> A voice that sounds like Puckett’s tells Roadstrum to fly into the nearest sun in punishment for killing one of its cattle. Puckett says he was outside the hornet when Roadstrum heard it (43).</p>
+                    <p id="vortex-eye"><strong>The right eye.</strong> A bandage briefly appears on Ursley’s hand where his fingers were. Roadstrum has a scar on his cheek and a pickled eye in his pocket. See <a href="#roadstrums-eye">Clamdigger’s explanation</a> (46).</p>
+                    <p><strong>The birthday cake.</strong> “You just turned a hundred, Captain. Eat it” (48).</p>
+                    <p><strong>The Dong button.</strong> Roadstrum wonders where they took the “wrong prong.” The plate above the button reads, “Wrong prong, bong gong” (48–49).</p>
+                    <p><strong>The reversal.</strong> The dead return. Ursley gets his fingers back and Roadstrum his eye. The men have to put the calf together again. Puckett reports that the trip through the rocks has cost them no time. The communicator answers, “False voice” (49–50).</p>
 
                     <h2>Characters Developed</h2>
                     <p><strong>Deep John:</strong> Confirmed as the only crewman with his original tongue. Dies of old age during the curse but is restored by the time reversal. His status as ancient wanderer is emphasized—he has been homeless for thousands of years.</p>
-                    <p><strong>Margaret:</strong> Shows her inhuman nature—unaffected by the aging curse, she cheerfully bakes birthday cakes while the men die around her. The communicator reads her tongue as false though it was never cut.</p>
+                    <p><strong>Margaret.</strong> “I do not age as quickly as you do, but I age.” She studies herself in the mirror as she approaches twenty or twenty-one (47).</p>
                     <p><strong>Crewman Oldfellow:</strong> Ironic name—"They called me Oldfellow because I was the youngest man in the crews." He becomes genuinely old during the curse.</p>
 
                     <h2>Homeric Parallels</h2>
@@ -2098,7 +2120,7 @@ And rather lost themselves about that time of it.
                                     <td><strong>Divine Punishment</strong></td>
                                     <td>The rocks crush those who attempt to pass.</td>
                                     <td>Zeus destroys the ship; only Odysseus survives.</td>
-                                    <td>Puckett fears divine punishment (echoing Zeus's wrath), but the Dong button allows escape—merging retribution with absurd ambiguity.</td>
+                                    <td>A voice that sounds like Puckett’s calls for both crews to die by fire. Puckett denies having said any such thing (43).</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -2116,19 +2138,19 @@ And rather lost themselves about that time of it.
                     <p>Deep John's identification of what is happening.</p>
 
                     <div class="quote-block">
-                        "Happy birthday, Captain Roadstrum... You just turned a hundred, Captain, and it goes faster."
+                        “You just turned a hundred, Captain. Eat it.”
                     </div>
-                    <p>Margaret's cheerful announcement during the aging curse.</p>
+                    <p>Margaret gives Roadstrum his birthday cake (48).</p>
 
                     <div class="quote-block">
-                        "Peace is a fine word for the mob, but it will gag the one man in a million. Shall I say it again, Captain? Peace."
+                        “What was that word, Roadstrum? Peace? It’s a fine word for the mob, but it will gag the one man in a million. Shall I say it again, Captain? Peace.”
                     </div>
-                    <p>Margaret using the word "peace" to rouse Roadstrum from his death-sleep—foreshadowing Chapter VIII.</p>
+                    <p>Margaret to Roadstrum after he has asked her to leave him in peace (48). Compare <a href="#eye-at-home">Chapter VIII</a>.</p>
 
                     <h2>Thematic Notes</h2>
                     <p><strong>Ancestral Compulsion:</strong> The men act out cowboy behaviors—making lassos, roping cattle—without understanding why. The "cowboy lexicon" of the epigraph suggests buried racial or species memory surfacing in crisis.</p>
-                    <p><strong>Reversibility:</strong> The Dong button introduces a new element to the epic: the ability to undo mistakes. This technological grace allows Lafferty's heroes to escape divine punishment in ways Homer's never could.</p>
-                    <p><strong>The False Tongue:</strong> The chapter establishes that the men's artificial tongues mark them as suspect—their own technology warns against them. This becomes a running element through the rest of the novel.</p>
+                    <p><strong>Reversibility.</strong> Roadstrum proposes to delete two lines of verse about the black sun swallowing the crew. “Let us expunge that couplet, Maggy, for it was writ of ourselves, and we are entitled to edit our own epic” (49).</p>
+                    <p><strong>The false tongue.</strong> The communicator warns Roadstrum when his friends speak the truth through their artificial tongues. Once he has the warning device taken apart, he cannot tell who is speaking (40–43).</p>
 
                     <h2>Technical Notes</h2>
                     <p><strong>The Dong Button:</strong> A device Hondstarfer installed during his repairs on Lamos. When activated, it reverses time by coupling with "something in the black sun." The equivalent-day recorder runs backwards. The men retain memory of the reversed events, but the universe does not.</p>
@@ -2162,12 +2184,12 @@ For episodes becoming epizootical.
                     <h2>Summary</h2>
                     <p>This longest chapter contains three distinct episodes: the gambling on Roulettenwelt, the encounter with Atlas on Kentron-Kosmon, and the battle against the Siren-Zo on Sireneca.</p>
                     
-                    <h3>Part One: Roulettenwelt</h3>
+                    <h3 id="roulettenwelt">Part One: Roulettenwelt</h3>
                     <p>On the gamblers' world, Roadstrum discovers that the Dong button lets him replay any bet until he wins. He takes on the greatest gamblers in the universe: Johnny Greeneyes (who can see invisible card markings), Pyotr Igrokovitch (who shoots himself through the head after heavy losses—through a permanent hole), the Asteroid Midas (with his card-manipulating talons), Sammy the Snake, and Willy Wuerfelsohn Jr. All have had their thumbs broken multiple times for cheating.</p>
-                    <p>Roadstrum wins and wins. He sometimes has to replay a hand fifty times to beat Johnny Greeneyes, but he wins. He becomes "King Roadstrum," then "High Emperor Roadstrum" with a thousand worlds. Then he visits the men's room, leaving the Dong button in the hornet.</p>
-                    <p>A crafty attendant challenges him to double-or-nothing. Without the Dong button, Roadstrum's natural luck (which is terrible) takes over. He loses everything—the thousand worlds plus twenty-four more he must somehow acquire. The attendant still rules those worlds today; "He is a man of talent."</p>
+                    <p>It sometimes takes him fifty tries to beat Johnny Greeneyes. By the time he has won a thousand worlds, Roadstrum is High Emperor. He sends Bramble back to the hornet with the Dong button and goes to the men’s room.</p>
+                    <p>Roadstrum asks for toilet paper bearing the Emperor’s Crest. The attendant wants a Chancel. Roadstrum offers double or nothing. By the time he has lost his thousand worlds and signed an I.O.U. for twenty-four more, he considers the paper paid for. The attendant points out that Roadstrum is now a commoner (55–56).</p>
 
-                    <h3>Part Two: Kentron-Kosmon</h3>
+                    <h3 id="kentron-kosmon">Part Two: Kentron-Kosmon</h3>
                     <p>On this tiny world at the exact center of the universe (according to its own plaque), where it is always Saturday night, the men find a carnival—and a big, good-natured man in a booth surrounded by telescopes and instruments. His signs read: "I'm the guy who keeps it all going. If I weren't here, you wouldn't be here either."</p>
                     <p>Crewman Trochanter challenges him to country-style wrestling. The big man throws Trochanter, then Clamdigger, then every crewman in succession—always craning to peer through his telescopes between holds. When the stars dim during his match with Puckett, he becomes alarmed. Roadstrum finally defeats him using the "coon-cat crotch-hold," but only because the big man <em>lets</em> him win in exchange for a favor: "Mind the booth for me while I go to the john."</p>
                     <p>Roadstrum takes over the booth—the telescopes, the earphones, the cosmic tones—and discovers the terrible truth: everything in the universe exists only because this man perceives it. Roses on some worlds have no scent because he forgot to smell them for one instant. Some animals are bobtailed because he forgot the ends of their tails. For six equivalent months, Roadstrum maintains reality while the big man is away.</p>
@@ -2227,7 +2249,7 @@ For episodes becoming epizootical.
                         </table>
                     </div>
 
-                    <h3>Part Three: The Siren-Zo</h3>
+                    <h3 id="sireneca">Part Three: The Siren-Zo</h3>
                     <p>After conquering Nine Worlds (pleasant business—Roadstrum gives eight to the men's-room attendant to reduce his debt), the hornets come to Sireneca, world of the Siren-Zo. A singing mountain-creature lures men with an incomplete melody—a wonderful tune that rises to its climax and then... nothing. The missing note drives men mad.</p>
                     <p>Golden-haired women on the mountain's outcroppings are not women but "tentacles" of the creature. Crewman Nonvalevole climbs to one and is electrocuted—"twelve thousand amps, nine million volts"—when he sits on her lap. Crewman Stumble follows with a ground wire; he too is crisped. The creature kills any who approach from outside.</p>
                     <p>Roadstrum realizes they must attack from within. The men dive underwater, surface in a black cavity, and climb up through the creature's maw. It is a giant spider-form inside, singing "Da luan, da mort" (Monday and Tuesday, the Irish treadmill song). They reach its glowing interior eye—its mortal center—and dive into it, rending and killing.</p>
@@ -2612,7 +2634,7 @@ For episodes becoming epizootical.
                     <p><strong>The Forked Tongue:</strong> Roadstrum's choice to make himself a forked tongue (rather than a regular replacement) marks his embrace of lying as a tool. He is now "as polished and pleasant a liar as you would ever want to meet."</p>
 
                     <h2>Technical Notes</h2>
-                    <p><strong>The Dong Button's Limits:</strong> The button only works when Roadstrum has it. Left in the hornet, it cannot save him from the bathroom attendant. Technology is not omnipotent.</p>
+                    <p><strong>The Dong button.</strong> Bramble has just assured Roadstrum that the button is working perfectly when Roadstrum sends him away with it (55).</p>
                     <p><strong>The Siren's Electricity:</strong> Crewman Bramble records the specifications: "Twelve thousand amps, nine million volts, a little over one million cycles." The women are electric chairs in beautiful form.</p>
                     <p><strong>The Irish Treadmill Song:</strong> The Siren-Zo sings "Da luan, da mort"—Monday and Tuesday, over and over. This is from Irish folklore, where slaves sang the treadmill song until a savior said "And Wednesday too" and broke the charm. Roadstrum breaks it by killing the creature on early Wednesday morning.</p>
                 </section>
@@ -2958,10 +2980,11 @@ And after that they went a while to Hell and gone.
                     <h3>Part One: The High Liars Club</h3>
                     <p>Yellow Dog is a "proscribed world... inhabited mostly by shiftless and shifty persons." Its capital, Guimbarde Town, consists of thousand-story wooden buildings that lean together and occasionally collapse. The Megagaster birds that infest the sky can swallow any craft in a single gobble.</p>
                     <p>Crewman Bramble's solution: coat the hornet in Mumuckey mustard—nineteen cases they've carried for years. They are gobbled by a Megagaster, which spits them out in disgust. They crash through the top floors of a building and land directly in the High Liars Club (Club Menitros), "the most exclusive club in the world, in all the worlds."</p>
-                    <p>The Club's rule: each topper must be topped. Tell a lie; if no one can top it, you've earned membership. Fail, and your throat is slit. The hornet-men meet Horace the Snake (cousin of Sammy from Roulettenwelt), who tells tales of "Thousand-Foot Baseball." A florid colonel tells a story of warfare and cunning—Roadstrum is entranced, not realizing it is his own story, with himself as the hero "Alley-Sally."</p>
-                    <p>But a sherlocker—a "sky-dick, a snuffling hound"—has tracked them for the Songstress Murder. The Club gives no asylum for killing a songbird. Captain Puckett tells a tale of becoming pregnant on Demetrio Four; it buys them moments. Then the sherlocker blows his whistle, three hundred coppers boil in, and the men are dragged to Hell.</p>
+                    <p>The hornet-men watch the ushers slit the throat of an unsuccessful candidate for membership. Horace the Snake, Sammy’s cousin, tells them about Thousand-Foot Baseball.</p>
+                    <p id="alley-sally">A colonel tells of Alley-Sally’s exploits in the six-day war in Wamtangle. Roadstrum would give anything to meet the man. Puckett reminds him that he <em>is</em> Alley-Sally. <a href="#alley-sally-dialogue">“Oh, I know that, Puckett.”</a> He wants Puckett to listen (108–9).</p>
+                    <p>Puckett tells how he became pregnant on Demetrio Four. His story wins the men admission to the Club. Membership would ordinarily entitle them to asylum. The one crime it cannot protect them against is killing a songbird. A sherlocker blows his whistle, and three hundred coppers take them to Hell.</p>
 
-                    <h3>Part Two: Hellpepper Planet</h3>
+                    <h3 id="hellpepper-planet">Part Two: Hellpepper Planet</h3>
                     <p>They face Tiresias, "the blind Theban prophet" (actually "Blinky" with weak eyes and blue glasses), who sentences them for the rape and murder of Aeaea. But Roadstrum is not impressed. "This silly place cannot be Hell itself?"</p>
                     <p>Puckett and Trochanter explore and return with bad news: Hell is "not a hundred meters across." The tortures are "repetitious. No real imagination in them." Millions suffer, but they're all miniaturized to fit. "This isn't the Hell I believed in," Puckett says with deep disappointment.</p>
                     <p>When Tiresias orders them miniaturized, Roadstrum erupts: "Nobody will ever miniaturize me!" They break out—the first beings ever to do so. But they are still on Hellpepper Planet, "mired in the boiling swamps a little to the south of Hell."</p>
@@ -2971,7 +2994,7 @@ And after that they went a while to Hell and gone.
                     <p><strong>The Crash Landing:</strong> They crash through twelve flimsy floors and land directly in the Club.</p>
                     <p><strong>Club Menitros:</strong> The High Liars Club. "We have no living ex-members." Each lie must be topped; failure means death.</p>
                     <p><strong>Horace the Snake:</strong> Tells of "Thousand-Foot Baseball" with hundred-foot players stealing bases by stretching themselves thin.</p>
-                    <p><strong>Roadstrum's Story:</strong> A colonel tells Roadstrum's own epic back to him, so improved that Roadstrum doesn't recognize himself. "He tells it so much better than it happened!"</p>
+                    <p><strong>Alley-Sally.</strong> The name the colonel gives <a href="#captain-roadstrum">Roadstrum</a>. Puckett remembers the trick his captain played at Wamtangle (108–9).</p>
                     <p><strong>Puckett's Lie:</strong> The tale of becoming pregnant on Demetrio Four and failing to lactate. Good enough to earn membership—barely.</p>
                     <p><strong>The Sherlocker:</strong> A "ratter"—a tracking creature with pipe and deerstalker cap as body parts. Tracks them for the Songstress Murder.</p>
                     <p><strong>The Arrest:</strong> Three hundred coppers drag them to Hell. The Club slits the sherlocker's throat afterward, but too late.</p>
@@ -2986,9 +3009,8 @@ And after that they went a while to Hell and gone.
                     <p><strong>Tiresias:</strong> The blind Theban prophet, now judge of Hell. Called "Blinky" by his underlings. Wears blue glasses for weak eyes.</p>
 
                     <h2>Homeric Parallels</h2>
-                    <p>The chapter draws on <em>Odyssey</em> XI, the Nekyia or journey to the underworld. In Homer, Odysseus sails to the land of the dead to consult the prophet Tiresias about his journey home. Tiresias appears, drinks sacrificial blood, and prophesies.</p>
-                    <p>Lafferty inverts the episode utterly: instead of a solemn consultation, the men are dragged to Hell as prisoners. Instead of gaining wisdom from Tiresias, they find him a petty bureaucrat. Most dramatically, instead of leaving the underworld peacefully, they break out by force—something no Homeric hero could imagine.</p>
-                    <p>The High Liars Club has no direct Homeric source but represents Lafferty's interest in storytelling itself—where Roadstrum's own epic is told back to him, improved beyond recognition.</p>
+                    <p>At the court of Alcinous, Odysseus asks Demodocus to sing of the wooden horse. When the singer comes to what Odysseus himself did at Troy, Odysseus weeps (<em>Odyssey</em> VIII.487–531). At the High Liars Club, Roadstrum can hardly contain his delight. Compare <a href="#roadstrum-demodocus">what each man says of the storyteller</a>.</p>
+                    <p>Odysseus sails to the land of the dead to ask Tiresias how to get home (<em>Odyssey</em> XI.90–151). The police take Roadstrum to Hellpepper Planet. Tiresias is his judge.</p>
 
                     <h3>The Club Story Tradition</h3>
                     <p>The High Liars Club draws on a rich tradition of "club stories"—tales told within exclusive social settings, where the frame of the club shapes the narrative.</p>
@@ -3062,11 +3084,11 @@ And after that they went a while to Hell and gone.
                     </div>
 
                     <h2>Notable Passages</h2>
-                    <div class="quote-block">
-                        "Roadstrum, Roadstrum... It is yourself and ourselves he talks about; our own epic. Alley-Sally is yourself, Road-Storm... It's part of our own story he tells."<br><br>
-                        "Oh, I know that, Puckett. But he tells it so much better than it happened!"
+                    <div class="quote-block" id="alley-sally-dialogue">
+                        “Roadstrum, Roadstrum,” Puckett chided. “It is yourself and ourselves he talks about; our own epic. Alley-Sally is yourself, Road-Storm. You remember that bit he’s telling now, the six-day war in Wamtangle? Sure, that was a passing smart trick you devised there, Roadstrum. It’s part of our own story he tells.”<br><br>
+                        “Oh, I know that, Puckett. But he tells it so much better than it happened! Listen how they did it, Puckett! Listen to how smart their leader was! Oh, if I could only have been there!”
                     </div>
-                    <p>Roadstrum enchanted by his own story, improved by a skilled liar.</p>
+                    <p>Puckett and Roadstrum at the High Liars Club (108–9).</p>
 
                     <div class="quote-block">
                         "For one crime there is no asylum even in the Club... What is the most heinous crime in the universe? Killing a songbird."
@@ -3084,7 +3106,7 @@ And after that they went a while to Hell and gone.
                     <p>Roadstrum's rejection of an inadequate damnation.</p>
 
                     <h2>Thematic Notes</h2>
-                    <p><strong>Story Improvement:</strong> The High Liars Club suggests that stories improve in the telling—that the "lie" may be more true than the truth. Roadstrum prefers his epic as told by a skilled liar to the reality he lived.</p>
+                    <p><strong>The six-day war.</strong> Puckett calls the campaign “our own epic.” In Roadstrum’s reply the men who fought it have become “they,” and he himself is “their leader” (108–9).</p>
                     <p><strong>Hell's Failure:</strong> Lafferty's Hell is disappointing not because it lacks torment but because it lacks grandeur. It is "crowded," "repetitious," without imagination. The men reject it not because they're too good for it but because it's not good enough for them.</p>
                     <p><strong>Miniaturization:</strong> The threat of being shrunk to fit Hell's overcrowded space triggers Roadstrum's revolt. Better to break out than be diminished.</p>
                     <p><strong>The Songstress Murder:</strong> The crime follows them everywhere. Even the High Liars Club—which harbors every criminal—will not shelter bird-killers.</p>
@@ -3128,8 +3150,8 @@ This mithermenic of a new mythology.
                     <p>At home, little Tele-Max plays outside—still little after twenty years ("The kid was a runt"). An "hellish racket" comes from the house: Penny and the suitors, playing the same terrible song they've played for twenty years. The trees died from the noise; these are artificial. The neighbors left long ago.</p>
                     <p>At the Plugged Nickel Bar, Roadstrum finds Margaret (now trying on names: Charisse, Chiara, Melisand—"Everything has become very arty on World"). She dismisses him: "You are a space-ace. Don't you know that they're dead?... The swish boys are all the thing again." But Crewman Trochanter is there—shorter now (burned the bottom half-meter of his legs on Hellpepper Planet), addled in his wits, talking to dead crewmen. Crewman Clamdigger is alive, living in the shell of a junk hornet.</p>
                     <p>Hondstarfer, Bjorn's mechanically-inclined son from Lamos, has come to World via time travel and now works as a "seminal genius" for a company with unpronounceable initials. He still uses stone hammers for the real work. He could fix Clamdigger's hornet "in about an hour."</p>
-                    <p>"Then he went in and killed the suitors. It seemed to be what was expected of him. It was fun while it lasted." Roadstrum has everything: dear Penny, his means, honor, respect, health. He has "sloughed off all the outer layers of him and become the essential onion." He has peace.</p>
-                    <p>But peace is the wrong word. Roadstrum talks to his eye—his other eye is in his pocket now, a companion he consults. The eye closes in disgust at the word "peace." Penny babbles endlessly about her dead suitors' "permissive-motivation" and "lassitude-conjointment." The artificial locusts chatter in the artificial trees.</p>
+                    <p>Roadstrum kills the suitors. He has Penny again, money in accounts she knows nothing about, and a fair prospect of paying off the men’s-room attendant. He has his health and his reputation. When he tells his eye how well things have turned out, it winks at him dourly (121).</p>
+                    <p>For three days Roadstrum puts up with life at home. Penny is dictating her recollections of the suitors. In his soundproof room Roadstrum tries to isolate the one word that bothers him in the catalogue of his blessings (121–22).</p>
                     <p>"Peace??— For me??— Roadstrum, man, it is yourself you are talking about... I am great Road-Storm! Peace is for those of the other sort!" He erupts from the building, shattering walls. His great voice reaches the Plugged Nickel Bar and Hondstarfer's building. "An epic has already failed if it have an ending. I don't care how it ended the first time— it will not end the same now!"</p>
                     <p>Hondstarfer works on the junk hornet. The lights turn on in dim-witted crewmen. Margaret drops the Melisand act. "Men! Animals! Rise you up! To come to the end of a journey is to die. We go again!" Roadstrum gets a craft and a crew. He goes away once more.</p>
                     <p>The final verse reports his apparent death: "Out beyond the orb of Di Carissimus / His sundered ship became a novanissimus." But the Chantey's last words: "Destroyed? His road is run? It's but a bend of it; / Make no mistake, this only seems the end of it."</p>
@@ -3144,13 +3166,13 @@ This mithermenic of a new mythology.
                     <p><strong>Clamdigger's Junk Hornet:</strong> He bought a shell with his last Chancel. "It hasn't any drive in it, it won't go at all."</p>
                     <p><strong>Hondstarfer on World:</strong> Traveled back in time to become an old-time railroad hobo (the other hoboes rejected him—"They said I was a railroad bull"). Now a design engineer, still using stone hammers for real work.</p>
                     <p><strong>The Suitor-Slaughter:</strong> "Then he went in and killed the suitors. It seemed to be what was expected of him. It was fun while it lasted."</p>
-                    <p><strong>Roadstrum's Eye:</strong> He now carries one eye in his pocket, consults it for wisdom. The eye "closes in disgust" at talk of peace.</p>
+                    <p id="eye-at-home"><strong>Roadstrum’s eye.</strong> It winks dourly when Roadstrum first tells it how happy they are, closes in disgust when he asks what could be wrong, and gives him “a really joyous wink” when he proposes to leave (121–23).</p>
                     <p><strong>The Rejection of Peace:</strong> "Peace be not the end of my epic! An epic has already failed if it have an ending."</p>
                     <p><strong>The Final Departure:</strong> Hondstarfer fixes the hornet. The crew assembles. They go away once more.</p>
                     <p><strong>The Seeming Death:</strong> The final verses report Roadstrum's ship becoming a "novanissimus"—but "this only seems the end of it."</p>
 
                     <h2>Characters Developed</h2>
-                    <p><strong>Roadstrum:</strong> "Become the essential onion, pungent and powerful." Now has one eye in his head, one in his pocket. Rejects peace as unbearable.</p>
+                    <p><strong><a href="#captain-roadstrum">Roadstrum.</a></strong> He has one eye in his head and one in his pocket. He has also lost an ear (121–22).</p>
                     <p><strong>Penny:</strong> Has spent twenty years with suitors, playing the same terrible song, making "fabulous withdrawals." Babbles about dead suitors' psychological profiles.</p>
                     <p><strong>Tele-Max:</strong> Still small after twenty years. Knows the story of the arrow through twelve holes. "What is an arrow, Papa?"</p>
                     <p><strong>Margaret:</strong> Trying on arty roles, dismissing space-aces as passé. But ready to go again if Roadstrum calls.</p>
@@ -3158,9 +3180,9 @@ This mithermenic of a new mythology.
                     <p><strong>Hondstarfer:</strong> The mechanically-inclined giant's boy from Lamos. Traveled through time, became an engineer, still uses stone hammers. "Seminal genius."</p>
 
                     <h2>Homeric Parallels</h2>
-                    <p>The chapter draws on <em>Odyssey</em> XIII–XXIV: Odysseus's return to Ithaca, his reunion with Telemachus, the slaughter of the suitors, and the restoration of peace. In Homer, the suitors are punished for their arrogance, Penelope is reunited with her husband, and the epic ends with peace restored (though it takes Athena's intervention to prevent civil war).</p>
-                    <p>Lafferty inverts the ending utterly. The suitor-slaughter happens in a single dismissive sentence: "It seemed to be what was expected of him. It was fun while it lasted." The reunion with Penny is a disaster—she talks endlessly of her dead suitors' psychological quirks. And peace, the reward Odysseus sought for twenty years, is the very thing Roadstrum cannot endure.</p>
-                    <p>"An epic has already failed if it have an ending." Lafferty refuses Homer's closure, sending Roadstrum out again.</p>
+                    <p>Homer devotes Book XXII to the killing of the suitors. Lafferty gives the deed itself one sentence. “Then he went in and killed the suitors.” Penny proposes to discuss the “nine salient aspects” of Thwocky’s “permissive-motivation.” Thwocky was the first to die (121).</p>
+                    <p>At the end of the <em>Odyssey</em>, Athena orders Odysseus to stop fighting. He obeys her gladly (XXIV.531–48). Roadstrum has to say the word “peace” to himself several times before he discovers what is wrong with it (122).</p>
+                    <p>Odysseus has already told Penelope that he must <a href="#homecoming-odyssey">set out again</a> (<em>Odyssey</em> XXIII.248–84).</p>
 
                     <h2>Notable Passages</h2>
                     <div class="quote-block">
@@ -3169,14 +3191,14 @@ This mithermenic of a new mythology.
                     <p>Tele-Max on his father's obsolescence.</p>
 
                     <div class="quote-block">
-                        "Then he went in and killed the suitors. It seemed to be what was expected of him. It was fun while it lasted."
+                        “Then he went in and killed the suitors. It seemed to be what was expected of him. It was fun while it lasted. You know how those things are.”
                     </div>
-                    <p>The suitor-slaughter reduced to a single casual sentence.</p>
+                    <p>The killing of the suitors (121). Compare <em>Odyssey</em> XXII.</p>
 
                     <div class="quote-block">
-                        "Eye, my eye... All things are wonderful, and can you say that anything is wrong?" But the eye closed on him in disgust.
+                        “Eye, my eye,” he said as he took it into his hand. “All things are wonderful, and can you say that anything is wrong?”<br><br>But the eye closed on him in disgust.
                     </div>
-                    <p>Roadstrum's conversation with his detached eye.</p>
+                    <p>Roadstrum consults his <a href="#roadstrums-eye">right eye</a> (122).</p>
 
                     <div class="quote-block">
                         "Peace??— For me??— Roadstrum, man, it is yourself you are talking about. Let you not hang it around your own neck! I am great Road-Storm! Peace is for those of the other sort!"
@@ -3199,14 +3221,14 @@ This mithermenic of a new mythology.
                     <p>The Chantey's final words—the epic that refuses to conclude.</p>
 
                     <h2>Thematic Notes</h2>
-                    <p><strong>The Essential Onion:</strong> Roadstrum has shed all his outer layers through the journey. What remains is "pungent and powerful and of an immediacy that sometimes brought him close to tears." The onion metaphor introduced in Chapter I reaches its conclusion—but the essential self proves unable to accept rest.</p>
-                    <p><strong>Peace as Death:</strong> "To come to the end of a journey is to die." For Roadstrum, peace is not reward but extinction. The word itself triggers his revolt. Margaret foreshadowed this in Chapter III: "Peace is a fine word for the mob, but it will gag the one man in a million."</p>
+                    <p><strong>The essential onion.</strong> On the day Roadstrum starts for home he says that losing a layer makes him “bigger and ranker” (7). At home he has lost all the outer layers. What remains sometimes brings him close to tears (121).</p>
+                    <p><strong>Peace.</strong> In the Vortex, Margaret knows what word will rouse Roadstrum from his death sleep (48). In Big Tulsa he has to find the word for himself (122).</p>
                     <p><strong>The Failed Homecoming:</strong> Everything Odysseus sought—home, wife, son, honor—Roadstrum has and finds unbearable. Penny is tedious, Tele-Max is stunted, World has become "arty," the neighbors are gone, the trees are artificial. Home is no longer home.</p>
                     <p><strong>The Eternal Epic:</strong> "An epic has already failed if it have an ending." Lafferty makes explicit what the novel has demonstrated: this is not a story with a conclusion but a pattern that repeats. The final verses suggest death—and immediately deny it.</p>
 
                     <h2>Technical Notes</h2>
                     <p><strong>The Transparent People:</strong> A new kind of human—"soon there will be none produced in the old manner." Their legal status is "presently under litigation."</p>
-                    <p><strong>Roadstrum's Eye:</strong> Somewhere along the way, Roadstrum lost an eye. He now carries it in his pocket and consults it. The eye can wink, close in disgust, and "come alive."</p>
+                    <p id="roadstrums-eye"><strong>Roadstrum’s eye.</strong> “He had, you may have forgotten this part, one eye in his head and the other eye in his pocket” (121). The reader who remembers <a href="#vortex-eye">Chapter III</a> may also remember that when time ran backward the eye went back into his head (49). Clamdigger had suggested that the men were suffering in advance the injuries they would sustain in the ordinary course of their lives (46). The eye in Roadstrum’s pocket bears him out.</p>
                     <p><strong>The Junk Hornet:</strong> Clamdigger's shell, bought for his last Chancel. Hondstarfer can make it fly "in about an hour" with stone hammers.</p>
                 </section>
 
@@ -3220,28 +3242,33 @@ This mithermenic of a new mythology.
                     <h2>The Captains</h2>
                     
                     <h3 id="captain-roadstrum">Captain Roadstrum</h3>
-                    <p><strong>Also called:</strong> Great Road-Storm, Alley-Sally (in retold legends), Roadsty (by Penny)</p>
-                    <p><strong>Home:</strong> Big Tulsa, Capital of World</p>
-                    <p><strong>Family:</strong> Wife Penny, son Tele-Max</p>
-                    <p><strong>Homeric parallel:</strong> Odysseus</p>
-                    <p>"As plain a man as ever lived"—and yet the protagonist of the epic, "one man in a million" capable of rousing himself from any enchantment at the last possible moment. Commander of the lead hornet and natural leader of all the crews, though "it was sometimes wondered why."</p>
-                    <p><strong>Physical description:</strong> Large and powerful. After the journey: one eye in his head, one in his pocket (consulted as a companion). Lost his original tongue on Lamos; made himself a forked replacement, becoming "as polished and pleasant a liar as you would ever want to meet."</p>
-                    <p><strong>The Heroes' Disease:</strong> An infection caught during the war that produces "heroic fever" every third day at sundown, compelling him to rash and valorous acts.</p>
-                    <p><strong>The Onion Self:</strong> Throughout the journey, Roadstrum sheds layers of himself "like a yearly snake." Chapter I: "Young Soldier the First Time." Chapter II: "One gives up giantizing most regretfully." Chapter VI: "came down near the tough essential hide of him." By Chapter VIII, he has "sloughed off all the outer layers" and become "the essential onion, pungent and powerful."</p>
-                    <p><strong>Key moments:</strong></p>
+                    <p><strong>Also called</strong> &nbsp; Great Road-Storm, <a href="#alley-sally">Alley-Sally</a> (by the colonel), Roadsty (by Penny)</p>
+                    <p><strong>Home</strong> &nbsp; Big Tulsa, capital of World<br>
+                    <strong>Family</strong> &nbsp; Penny, his wife, and Tele-Max, their son<br>
+                    <strong>Homeric parallel</strong> &nbsp; <a href="#roadstrum-demodocus">Odysseus</a></p>
+                    <p>Lafferty says of the six hornet crews that “there wasn’t an ordinary man among them.” Roadstrum, captain of the lead hornet, is “as plain a man as ever lived.” He proposes that they go straight home, though he could be talked into something else. “Dammit, I said I could be talked into something else!” (6).</p>
+                    <p>Lafferty waits until Roadstrum has become an ape to explain why the men follow him. “He was their leader because he was a man on whom the blinding light sometimes descended” (99).</p>
+                    <p><strong><a href="#roadstrum-demodocus">Alley-Sally.</a></strong> Odysseus praises Demodocus for singing of the Trojan War as though he had been there (<em>Odyssey</em> VIII.487–91). At the High Liars Club a colonel tells of a campaign commanded by Roadstrum. Roadstrum exclaims, “Oh, if I could only have been there!” (109).</p>
+                    <p><strong><a href="#forked-tongue">The forked tongue.</a></strong> After the giants cut out his tongue on Lamos (37–38), Roadstrum makes himself a forked one. On Nine Worlds he discovers his gifts as a diplomat (67).</p>
+                    <p><strong><a href="#roadstrums-eye">The right eye.</a></strong> In the Vortex, Roadstrum finds his right eye pickled in his pocket. <a href="#crewman-clamdigger">Clamdigger</a> thinks the men are already showing the injuries they will sustain later (46). Time runs backward and restores the eye to Roadstrum’s head, “unpickled and serene” (49). In Big Tulsa he takes it out of his pocket again (121).</p>
+                    <p><strong><a href="#heroes-disease">The heroes’ disease.</a></strong> Roadstrum caught it during the war. The fever usually comes on every third day about sundown. On Lamos, for once, he has neglected to take precautions against doing anything rash (33).</p>
+                    <p><strong><a href="#onion-self">The onion.</a></strong> Roadstrum sheds his first layer, “Young Soldier the First Time,” as he sets out for Lotophage. “But I be bigger and ranker for losing the layer” (7). He sheds another on leaving Lamos (38) and a “youngish pelt” on leaving Aeaea (101). At home, all that remains is “the essential onion,” which sometimes brings him close to tears (121).</p>
+                    <p><strong>Key moments</strong></p>
                     <ul>
-                        <li>Rouses himself from Lotophage at the last possible moment (Ch. I)</li>
-                        <li>Dies in aerial combat with Bjorn, reborn in Valhalla (Ch. II)</li>
-                        <li>Pushes the Dong button to reverse time (Ch. III)</li>
-                        <li>Wins and loses a thousand worlds gambling (Ch. IV)</li>
-                        <li>Maintains reality for Atlas for six months (Ch. IV)</li>
-                        <li>Climbs into the Siren-Zo and kills it from within (Ch. IV)</li>
-                        <li>Leads the revolt against Aeaea's toy-animal transformation (Ch. VI)</li>
-                        <li>Leads the first-ever breakout from Hell (Ch. VII)</li>
-                        <li>Kills over a hundred suitors in a single sentence (Ch. VIII)</li>
-                        <li>Rejects peace and departs again (Ch. VIII)</li>
+                        <li><a href="#chapter-1">I. Lotophage.</a> Margaret says it would take a man in a million to leave. Roadstrum claims the distinction in his sleep.</li>
+                        <li><a href="#chapter-2">II. Lamos.</a> Roadstrum and Bjorn kill each other. Margaret carries Roadstrum off the field and sprains her shoulder.</li>
+                        <li><a href="#vortex-eye">III. The Clashing Rocks.</a> At the age of 120 he presses the Dong button. Margaret presses the one in Puckett’s hornet.</li>
+                        <li><a href="#roulettenwelt">IV. Roulettenwelt.</a> He wins a thousand worlds and loses a thousand and twenty-four.</li>
+                        <li><a href="#kentron-kosmon">IV. Kentron-Kosmon.</a> He spends six equivalent months minding Atlas’s booth and, with it, the universe.</li>
+                        <li><a href="#sireneca">IV. Sireneca.</a> He leads the men into the eye of the Siren-Zo.</li>
+                        <li><a href="#chapter-5">V. Polyphemia.</a> He persuades Margaret to spy for the prisoners.</li>
+                        <li><a href="#chapter-6">VI. Aeaea.</a> He sees that the witch has turned the men into toy animals and calls on them to be real ones.</li>
+                        <li><a href="#alley-sally">VII. Guimbarde Town.</a> He would like to meet the hero of the six-day war in Wamtangle.</li>
+                        <li><a href="#hellpepper-planet">VII. Hellpepper Planet.</a> He leads the first breakout from Hell.</li>
+                        <li><a href="#chapter-8">VIII. World.</a> He kills more than a hundred suitors. Lafferty gives him one sentence to do it.</li>
+                        <li><a href="#eye-at-home">VIII. Big Tulsa.</a> He consults his eye about the prospect of a peaceful life at home.</li>
                     </ul>
-                    <p><strong>Final fate:</strong> Departs World with a new crew. The final verses report his ship became a "novanissimus" beyond Di Carissimus—but "this only seems the end of it."</p>
+                    <p><strong>The last report.</strong> Roadstrum calls for a crew and goes out again. Beyond the orb of Di Carissimus his ship becomes a “novanissimus.” The <a href="#last-chantey">chantey</a> ends, “Make no mistake, this only seems the end of it” (123).</p>
 
                     <h3>Captain Puckett</h3>
                     <p><strong>Home:</strong> World</p>
@@ -3283,8 +3310,8 @@ This mithermenic of a new mythology.
                     <p><strong>Animal form (Ch. VI):</strong> Great horny stag—"learned to balance with all four feet on [Aeaea's] shoulders."</p>
                     <p><strong>Final fate:</strong> Survives to Chapter VIII, though "addled in his wits" and shorter—"burned the bottom half-meter of my feet and legs off on Hellpepper Planet." Still ready to go again: "Anytime you want to go again, I'll be here."</p>
 
-                    <h3>Crewman Clamdigger</h3>
-                    <p>One of the tall crewmen. Challenges Atlas to wrestling. Suggests the wax-in-ears joke about the Sirens. One of the three great stags on Aeaea.</p>
+                    <h3 id="crewman-clamdigger">Crewman Clamdigger</h3>
+                    <p>One of the tall crewmen and one of the three stags on Aeaea. He wrestles Atlas and asks whether Roadstrum will put wax in the men’s ears when they come to the Siren-Zo. His explanation of <a href="#vortex-eye">the injuries in the Vortex</a> (46) helps account for the <a href="#roadstrums-eye">eye in Roadstrum’s pocket</a> (121).</p>
                     <p><strong>Animal form (Ch. VI):</strong> Great stag</p>
                     <p><strong>Final fate:</strong> Survives. "Bought the shell of a junk hornet with his last Chancel. It hasn't any drive in it, it won't go at all, it's not worth a thing, but he lives in it and broods." Hondstarfer can fix it in an hour.</p>
 
@@ -3335,9 +3362,9 @@ This mithermenic of a new mythology.
                     <h2>Crew Statistics</h2>
                     <p><strong>Starting complement:</strong> Six hornet crews (number unspecified, but substantial)</p>
                     <p><strong>After Lotophage:</strong> "Perhaps forty men" escape in two hornets; the rest "have already been eaten"</p>
-                    <p><strong>After Lamos:</strong> Birdsong and Fairfeather remain as giants; all others lose their tongues</p>
+                    <p><strong>After Lamos.</strong> Birdsong and Fairfeather stay with the giants. Deep John and Margaret keep their tongues.</p>
                     <p><strong>After Polyphemia:</strong> Reduced to one hornet's worth—Di Prima, Fracas, Snow, Bramble, Crabgrass, Bangtree, Oldfellow, Lawrence eaten; Starkhead dead; Burpy abandoned</p>
-                    <p><strong>Survivors to World:</strong> Roadstrum, Trochanter, Clamdigger confirmed; Margaret and others implied</p>
+                    <p><strong>Back on World.</strong> Roadstrum, Margaret, Trochanter and Clamdigger all appear in Chapter VIII. Hondstarfer has arrived independently.</p>
                 </section>
 
                 <!-- Companions (Phase 4B) -->
@@ -3351,14 +3378,14 @@ This mithermenic of a new mythology.
                     <p><strong>Nature:</strong> Houri—a being not quite human. The communicator reads her tongue as false though it was never cut.</p>
                     <p><strong>Homeric parallel:</strong> Elements of Circe (as helper), Calypso (as immortal companion), and the Sirens</p>
                     
-                    <p>Margaret has waited on Lotophage "for several thousand years" for a man able to leave. "I used to have a lot of fun on World." When Roadstrum proves himself "one man in a million," she joins the crew—the only being to escape Lotophage with them.</p>
+                    <p>Margaret wants to get back to World. On Lotophage she says it will take a <a href="#one-in-a-million">man in a million</a> to leave the place. Roadstrum hears her in his sleep (15). She and Deep John help him carry the men to the hornets.</p>
                     
                     <p><strong>Character:</strong> Openly faithless ("But of course I am faithless, great Roadstrum. It is our nature to be"). Consorts with the Polyphemians while the men are imprisoned, attends their banquets, eats Crewman Di Prima and finds him delicious. Yet Roadstrum's forked tongue can persuade her to spy for them.</p>
                     
                     <p><strong>Powers:</strong></p>
                     <ul>
                         <li>Speaks Old Norse to the Laestrygonians</li>
-                        <li>Unaffected by the aging curse of the sacred cattle—bakes Roadstrum a birthday cake while he reaches one hundred</li>
+                        <li>Ages slowly enough to be approaching twenty or twenty-one when Roadstrum is ninety-four (47)</li>
                         <li>Transforms into a "brindled wildcat" to fight Atlas, getting "a good piece" of his throat</li>
                         <li>On Aeaea, grows from alley cat to bobcat to leopard to tigress by subjective belief</li>
                         <li>Takes Aeaea's face off with "a final sweep of her tigress claws"</li>
@@ -3370,7 +3397,7 @@ This mithermenic of a new mythology.
                     <ul>
                         <li>Warns Roadstrum with the lobster parable on Lotophage (Ch. I)</li>
                         <li>Demands "one hour for the women" on Lamos, smashing the sundial (Ch. II)</li>
-                        <li>Uses the word "peace" to rouse Roadstrum from death-sleep during the aging curse (Ch. III)</li>
+                        <li>Rouses Roadstrum with the word “peace” and presses the Dong button in the second hornet (Ch. III)</li>
                         <li>Eats Di Prima at the Polyphemian banquet (Ch. V)</li>
                         <li>May have eaten "a little bit" of Esolog-9-Ex despite warnings (Ch. V)</li>
                         <li>Leads the assault on Aeaea: "I'll shred that lark; I'll shred her yet" (Ch. VI)</li>
@@ -3405,7 +3432,7 @@ This mithermenic of a new mythology.
                     <p><strong>Nature:</strong> Laestrygonian giant's child—"a meter taller than Roadstrum" but still called Bjorn's "little boy"</p>
                     <p><strong>Homeric parallel:</strong> None—a Lafferty original</p>
                     
-                    <p>"Mechanically inclined." Repairs both hornets on Lamos using stone hammers—one of them with buckskin for "the fine work." Removes the main drives entirely ("I couldn't see any use for a lot of that stuff"). Predicts correctly: one hornet will work perfectly; one will break down later.</p>
+                    <p>Hondstarfer has to fetch a stone hammer so large that the men mistake it for a tree. He removes the main drives and gets both hornets flying again. He knows which one will break down (36).</p>
                     
                     <p><strong>The Dong Button:</strong> Installs this time-reversal device during his repairs. Its use saves the crew from the aging curse in Chapter III.</p>
                     
@@ -3416,7 +3443,7 @@ This mithermenic of a new mythology.
                     <p><strong>Key moments:</strong></p>
                     <ul>
                         <li>Explains the "supreme scientific law": "Like charges repel" (Ch. II)</li>
-                        <li>Repairs the hornets with stone hammers (Ch. II)</li>
+                        <li>Repairs both hornets with an enormous stone hammer (Ch. II)</li>
                         <li>Installs the Dong button (Ch. II)</li>
                         <li>Grabs Roadstrum by the hair and pulls him through a second-story window (Ch. VIII)</li>
                         <li>Can fix Clamdigger's junk hornet "in about an hour" (Ch. VIII)</li>
@@ -3472,7 +3499,7 @@ This mithermenic of a new mythology.
                     
                     <p><strong>Technology:</strong> Stone slabs that fly on the "static-repulsion principle"—steered by rubbing felt-booted feet on them. A captured "little sun" (asteroid) serves as interior light and cooking fire, responding to voice commands.</p>
                     
-                    <p><strong>The tongue-cutting:</strong> No visitor may leave without paying the price: every tongue cut out "roots and all." The giants collect tongues as souvenirs, ensuring no one can tell how much fun Valhalla is.</p>
+                    <p><strong>The pledge of silence.</strong> Bjorn wants the pleasures of Lamos kept secret. Even after the giants have cut out Roadstrum’s tongue, Bjorn insists on a written pledge (37–38).</p>
                     
                     <h3>Bjorn</h3>
                     <p>Leader of the Laestrygonians. "A voice that sounded as though he had great boulders grinding around in his gizzard." Fights Roadstrum in the climactic aerial duel on flying stone slabs; both die transfixed on each other's spears. Laughs as he dies. Father of Hondstarfer.</p>
@@ -3540,7 +3567,7 @@ This mithermenic of a new mythology.
                     
                     <h3>The Men's Room Attendant</h3>
                     <p><strong>Location:</strong> Roulettenwelt</p>
-                    <p>A "crafty attendant" who challenges Roadstrum to double-or-nothing while Roadstrum has left the Dong button in the hornet. Wins Roadstrum's thousand worlds plus twenty-four more. "He is High Emperor and he administers his worlds competently." Roadstrum still owes him titles at the end.</p>
+                    <p>He asks a Chancel for paper bearing the Emperor’s Crest. <a href="#roulettenwelt">Roadstrum offers double or nothing</a>. The attendant becomes High Emperor (55–56). Roadstrum still owes him the titles to several worlds when he gets home (121).</p>
                     
                     <h3>The Great Gamblers</h3>
                     <p><strong>Location:</strong> Roulettenwelt</p>
@@ -3606,11 +3633,11 @@ This mithermenic of a new mythology.
                     
                     <p>A high-gravity primitive world of pure flint, dry and metal-free. The Laestrygonian giants speak Old Norse/Icelandic. Stone slabs fly on the "static-repulsion principle." A captured asteroid serves as the "little sun" for light and cooking.</p>
                     
-                    <p><strong>The Valhalla cycle:</strong> Heroes fight to the death before every sundown and are reborn each morning. "The big breakfast" of whole roast bulls, then "the big fight." Those who throw themselves in wholeheartedly become giants; those with mental reservations remain human-sized.</p>
+                    <p><strong>The Valhalla cycle.</strong> The heroes fight to the death before sundown and rise in time for breakfast. Roadstrum becomes a giant in his duel with Bjorn. By morning he is his old size again (33–35).</p>
                     
-                    <p><strong>The price of departure:</strong> Every tongue cut out "roots and all." The giants collect tongues as souvenirs.</p>
+                    <p><strong>The price of departure.</strong> Roadstrum loses his tongue and writes his promise of secrecy in the blood from its roots (37–38).</p>
                     
-                    <p><strong>Crew changes:</strong> Birdsong and Fairfeather remain as giants. All others lose their tongues.</p>
+                    <p><strong>Crew changes.</strong> Birdsong and Fairfeather stay on Lamos. Deep John and Margaret escape the knife.</p>
 
                     <h2>The Wandering Rocks</h2>
                     <p><strong>Also called:</strong> The Clashing Rocks</p>
@@ -3749,7 +3776,7 @@ This mithermenic of a new mythology.
                         <li>One hornet survives to World</li>
                     </ul>
                     
-                    <p><strong>Hondstarfer's repairs:</strong> On Lamos, the giant's boy fixes both hornets with stone hammers—one has buckskin for "the fine work." He removes the main drives ("I couldn't see any use for a lot of that stuff") but claims they will fly. His prediction: one works perfectly, one breaks down later.</p>
+                    <p><strong>Hondstarfer’s repairs.</strong> The seven small stone hammers prove inadequate. The boy resorts to a hammer the men have mistaken for a tree. He removes the main drives and predicts that only one hornet will fly indefinitely (36).</p>
                     
                     <p><strong>Clamdigger's junk hornet:</strong> In Chapter VIII, Crewman Clamdigger has "bought the shell of a junk hornet with his last Chancel. It hasn't any drive in it, it won't go at all." Hondstarfer can fix it "in about an hour" with stone hammers.</p>
 
@@ -3772,11 +3799,11 @@ This mithermenic of a new mythology.
                     
                     <p><strong>Uses:</strong></p>
                     <ul>
-                        <li><strong>Sacred cattle curse (Ch. III):</strong> Reverses the aging caused by eating the sun's cattle. The men regurgitate the meat ("certain bodily functions are unusual and almost unpleasant when done in reverse"), reassemble the calf, and exit through Dobie's Hole instead of the Vortex.</li>
+                        <li><strong>The Vortex (Ch. III).</strong> Roadstrum and Margaret press the buttons in the two hornets. The men grow younger, recover the missing eye and fingers, and back out of the rocks (49–50).</li>
                         <li><strong>Gambling (Ch. IV):</strong> Roadstrum replays hands until he wins—sometimes fifty times against Johnny Greeneyes. Becomes High Emperor with a thousand worlds.</li>
                     </ul>
                     
-                    <p><strong>Limitation:</strong> Only works when Roadstrum has it. Left in the hornet during a bathroom visit on Roulettenwelt, it cannot save him from the men's-room attendant.</p>
+                    <p><strong>Roulettenwelt.</strong> Roadstrum sends the button back to his hornet with Bramble just before the wager that costs him his empire (55–56).</p>
 
                     <h3>The Communicator (False Tongue Sensor)</h3>
                     <p>Standard communication equipment with a "False Tongue" sensor built in from the beginning—"guard against space things that may counterfeit the human voice and so interfere and subvert."</p>
@@ -3867,7 +3894,7 @@ This mithermenic of a new mythology.
                     <p><em>Note: Time in Space Chantey is unstable. The epigraph claims "ten years fill up with ten" adventures, echoing Odysseus's ten-year wandering. But Roadstrum returns to World after twenty years. Time reverses via the Dong button; it runs differently on various worlds; days pass differently in Valhalla than in normal space. This timeline reconstructs the sequence of events, not precise chronology.</em></p>
 
                     <h2>Before the Epic</h2>
-                    <p><strong>The Ten-Year War:</strong> "Neither of long duration nor of serious attrition"—only ten million lives lost. Six hornet captains and their crews serve. Roadstrum catches "the heroes' disease," an infection that produces heroic fever every third day at sundown.</p>
+                    <p><strong>The ten-year war.</strong> The war costs ten million lives. During one campaign Roadstrum contracts <a href="#heroes-disease">the heroes’ disease</a> (6, 33).</p>
 
                     <h2>Chapter I: Lotophage</h2>
                     <p><strong>Mustering Out:</strong> Six captains assemble after the war. Five vote to detour to Lotophage; the Nameless Captain goes directly home.</p>
@@ -3878,14 +3905,14 @@ This mithermenic of a new mythology.
 
                     <h2>Chapter II: Lamos</h2>
                     <p><strong>Arrival:</strong> Crash landing on high-gravity world. Both hornets damaged.</p>
-                    <p><strong>Duration:</strong> Multiple cycles of the Valhalla pattern—days of feasting and dying, reborn each morning. Long enough for Margaret to demand schedule reform.</p>
-                    <p><strong>Hondstarfer's repairs:</strong> Both hornets fixed with stone hammers. The Dong button installed.</p>
-                    <p><strong>Departure:</strong> All surviving crewmen lose their tongues. Birdsong and Fairfeather remain as giants.</p>
+                    <p><strong>Duration.</strong> The men arrive in time for breakfast. They die before sundown and leave the next morning without waiting for a second breakfast (33–38).</p>
+                    <p><strong>Hondstarfer’s repairs.</strong> He removes the main drives and installs the Dong buttons.</p>
+                    <p><strong>Departure.</strong> Birdsong and Fairfeather remain as giants. Roadstrum loses his tongue and writes his pledge in blood.</p>
 
                     <h2>Chapter III: The Wandering Rocks</h2>
                     <p><strong>Duration:</strong> One equivalent day observing the rocks. Then the stampede, the sacrilege, the aging curse.</p>
-                    <p><strong>The aging:</strong> Deep John dies of old age. Roadstrum reaches 100, then 120. Margaret bakes him a birthday cake.</p>
-                    <p><strong>Time reversal:</strong> The Dong button reverses everything. They exit through Dobie's Hole. Net time: zero.</p>
+                    <p><strong>The aging.</strong> Margaret gives Roadstrum a cake at a hundred. He is at least 108 when he finishes it and 120 when he thinks of the button (48–49).</p>
+                    <p><strong>Time reversal.</strong> Puckett reports that the hornets came out of the rocks at the moment they went in (50).</p>
 
                     <h2>Chapter IV: Multiple Worlds</h2>
                     
@@ -3948,14 +3975,14 @@ This mithermenic of a new mythology.
                     <p><strong>Named casualties:</strong> None specifically named, but Crewman Bigbender is mentioned as having been processed into chips that "remind" Oldfellow of him.</p>
 
                     <h3>Lamos (Chapter II)</h3>
-                    <p><strong>Deaths:</strong> All crewmen die daily in Valhalla combat</p>
+                    <p><strong>Deaths.</strong> By sundown both sides have fought to the last man. Roadstrum and Bjorn die together.</p>
                     <p><strong>Resurrections:</strong> All are reborn each morning</p>
                     <p><strong>Permanent losses:</strong> Birdsong and Fairfeather—not dead but transformed into giants and remaining on Lamos</p>
-                    <p><strong>Injuries:</strong> All lose their tongues (except Deep John)</p>
+                    <p><strong>Injuries.</strong> The giants cut out the departing men’s tongues. Deep John escapes their notice. Margaret also keeps hers.</p>
 
                     <h3>The Wandering Rocks (Chapter III)</h3>
-                    <p><strong>Death:</strong> Deep John (old age from the curse)</p>
-                    <p><strong>Status:</strong> Reversed by Dong button—restored to life</p>
+                    <p><strong>Deaths.</strong> Mundmark’s heart stops. By Roadstrum’s hundredth birthday even Deep John has died (46–48).</p>
+                    <p><strong>Reversal.</strong> All the men return to life. See also <a href="#vortex-eye">the injuries to Ursley and Roadstrum</a>.</p>
                     <p><strong>Permanent casualties:</strong> None (time reversal)</p>
 
                     <h3>Sireneca (Chapter IV)</h3>
@@ -4062,27 +4089,25 @@ This mithermenic of a new mythology.
                     <h2>The Mythology Filter</h2>
                     <p>The novel opens with a meditation on whether mythology can survive the space age: "Will there be a mythology in the future, they used to ask, after all has become science? Will high deeds be told in epic, or only in computer code?"</p>
                     <p>Lafferty's answer is that epic persists precisely because reality is too bright to view directly. "The deeds were too bright to be viewed direct. They could only be sung by a bard gone blind from viewing suns that were suns." The novel itself enacts this filtering—telling a space opera through the structures and language of Homeric epic, transforming science fiction into mythology.</p>
-                    <p>This is dramatized in Chapter VII when Roadstrum hears his own story told back to him by a skilled liar at the High Liars Club: "Oh, I know that, Puckett. But he tells it so much better than it happened!" The lie—the epic transformation—is more true than the truth.</p>
+                    <p>In the Vortex, Roadstrum proposes to strike out a couplet about his own death. He and Margaret, he says, “are entitled to edit our own epic” (49). At the <a href="#alley-sally-dialogue">High Liars Club</a> he hears what someone else has made of his campaign at Wamtangle. He would like to have served under himself (108–9).</p>
 
-                    <h2>The Onion Self</h2>
-                    <p>Roadstrum introduces this image in Chapter I: "I have shucked a skin like a yearly snake... I'm an onion and an outer layer is sluffed off me, that of Young Soldier the First Time. But I be bigger and ranker for losing the layer."</p>
-                    <p>Each major adventure strips away another layer:</p>
+                    <h2 id="onion-self">The Onion Self</h2>
+                    <p>As the five hornets set out for Lotophage, Roadstrum compares himself first to a snake shedding its skin and then to an onion. “But I be bigger and ranker for losing the layer” (7).</p>
                     <ul>
-                        <li><strong>Chapter I:</strong> "Young Soldier the First Time"</li>
-                        <li><strong>Chapter II:</strong> "One gives up giantizing most regretfully"</li>
-                        <li><strong>Chapter VI:</strong> "came down near the tough essential hide of him"</li>
-                        <li><strong>Chapter VIII:</strong> "sloughed off all the outer layers of him and become the essential onion, pungent and powerful"</li>
+                        <li><strong>Chapter I.</strong> He calls the first layer “Young Soldier the First Time” (7).</li>
+                        <li><strong>Chapter II.</strong> The chantey rhymes “fretfully” with “regretfully” as Roadstrum gives up “giantizing” (38).</li>
+                        <li><strong>Chapter VI.</strong> He sheds a “youngish pelt” and comes close to “the tough essential hide of him” (101).</li>
+                        <li><strong>Chapter VIII.</strong> He has become “the essential onion, pungent and powerful and of an immediacy that sometimes brought him close to tears” (121).</li>
                     </ul>
-                    <p>The journey is a process of reduction to essence—but the essential self proves unable to rest. The "pungent and powerful" onion core rejects peace and departs again.</p>
 
                     <h2>Peace vs. Motion</h2>
-                    <p>The novel's climax is Roadstrum's rejection of peace itself. Margaret foreshadows this in Chapter III: "Peace is a fine word for the mob, but it will gag the one man in a million."</p>
-                    <p>In Chapter VIII, Roadstrum has everything Odysseus sought: home, wife, son, honor, means. But peace is the wrong word. "Peace??— For me??— Roadstrum, man, it is yourself you are talking about... I am great Road-Storm! Peace is for those of the other sort!"</p>
-                    <p>For Lafferty's hero, "to come to the end of a journey is to die." Motion is life; rest is extinction. The epic must refuse to end because ending would betray its nature.</p>
+                    <p>In the Vortex, Roadstrum asks Margaret to leave him in peace. She repeats the word until he sits up (48).</p>
+                    <p>At home he goes over his blessings. “Honor, respect, enjoyment, peace, conjugal love, ease, peace, benignity, peace, perfection, honor, peace.” The word he cannot bear occurs four times in the list (122).</p>
+                    <p>When Roadstrum asks whether anything is wrong, the eye closes in disgust. Later he asks, “Eye, my eye, are you with me?” This time the eye winks joyously (122–23).</p>
 
-                    <h2>The One Man in a Million</h2>
-                    <p>On Lotophage, Margaret waits for "a man able to leave here after he comes. But he'll have to be a man in a million." Roadstrum proves himself this exceptional figure—the one who can rouse himself "at the last possible moment" from any enchantment.</p>
-                    <p>This capacity defines the epic hero: not strength or cunning alone, but the ability to resist seductive traps. Each world offers a reason to stay—pleasure (Lotophage), glory (Lamos), gambling (Roulettenwelt), pet status (Aeaea), even peace (World). Roadstrum leaves them all.</p>
+                    <h2 id="one-in-a-million">The One Man in a Million</h2>
+                    <p>Margaret says it would take a man in a million to leave Lotophage. Roadstrum answers in his sleep, “I am a man in a million” (15). In the Vortex she brings up the man in a million again. Again he answers in his sleep (48).</p>
+                    <p>On Lotophage he wants to go home. In the Vortex he asks to be left in peace. In Big Tulsa he has both wishes. His <a href="#eye-at-home">eye</a> is the first to object (121–22).</p>
 
                     <h2>Documentation vs. Reality</h2>
                     <p>On Polyphemia, the Cacique defends eating men who have been classified as sheep: "I know it, and you know it. But the sheep don't know it, and the documentation does not know it. We are logged as a pastoral planet... Will you argue with the Gazeteer itself?"</p>
@@ -4096,14 +4121,14 @@ This mithermenic of a new mythology.
                     <p>Lafferty repeatedly deflates his threats. The Polyphemians are beautiful rather than monstrous. Hell is "not a hundred meters across," overcrowded, with "repetitious" tortures. Even the Siren-Zo's famous song is incomplete—"not very good tune anyhow," the instruments report (though they're wrong).</p>
                     <p>The heroes are too large for their obstacles. They break out of Hell because it's "inadequate." They reject Aeaea's transformations because she makes them "toy animals" rather than real ones. The epic insists on worthy opponents and finds few.</p>
 
-                    <h2>The Forked Tongue</h2>
+                    <h2 id="forked-tongue">The Forked Tongue</h2>
                     <p>When the Laestrygonians cut out their tongues, Roadstrum deliberately makes himself a forked replacement, becoming "as polished and pleasant a liar as you would ever want to meet."</p>
-                    <p>This voluntary embrace of untruth parallels the mythology filter. The hero becomes a liar; the lie becomes truer than truth; the epic transforms reality by distorting it. Roadstrum's forked tongue is his tool for diplomacy, persuasion, and survival—and for telling his own story better than it happened.</p>
+                    <p>When Roadstrum persuades Margaret to spy for the prisoners on Polyphemia, the narrator declines to give us his exact words (85). When he calls for another crew, he finds both his forked tongue and “the roots of a deeper tongue” (122).</p>
 
                     <h2>Transformation and Its Limits</h2>
                     <p>Characters transform throughout: Birdsong and Fairfeather become giants; the crew become animals on Aeaea; Roadstrum sheds layer after layer. But transformation has limits:</p>
                     <ul>
-                        <li>Those who hold "mental reservations" on Lamos remain human-sized</li>
+                        <li>Roadstrum is a giant when he dies on Lamos. By breakfast he is a man again (33–35).</li>
                         <li>Toy animals can become real animals and break their chains</li>
                         <li>The essential onion, once reached, cannot be further reduced—only sent out again</li>
                     </ul>
@@ -4125,7 +4150,7 @@ This mithermenic of a new mythology.
 
                     <h2>A</h2>
                     <p><strong>Aeaea:</strong> Both a singing witch and her planet—"identical with the planet and who sang the planet into being." Based on Circe's island in Homer.</p>
-                    <p><strong>Alley-Sally:</strong> The name given to Roadstrum in the retold version of his story at the High Liars Club.</p>
+                    <p><strong><a href="#alley-sally">Alley-Sally.</a></strong> The hero of the colonel’s account of the six-day war in Wamtangle. Puckett identifies him as <a href="#captain-roadstrum">Roadstrum</a> (108–9).</p>
 
                     <h2>B</h2>
                     <p><strong>Blinky:</strong> Nickname for Tiresias, judge of Hell. Has weak eyes, wears blue glasses.</p>
@@ -4154,7 +4179,7 @@ This mithermenic of a new mythology.
                     <p><strong>Guimbarde Town:</strong> Capital of Yellow Dog. Thousand-story wooden buildings leaning together.</p>
 
                     <h2>H</h2>
-                    <p><strong>Heroes' disease:</strong> An infection Roadstrum caught during the war—produces heroic fever every third day at sundown.</p>
+                    <p><strong><a href="#heroes-disease">Heroes’ disease.</a></strong> An infection Roadstrum caught during the war. The fever usually recurs every third day about sundown (33).</p>
                     <p><strong>High Liars Club:</strong> See Club Menitros. The most exclusive club in all worlds, where each topper must be topped.</p>
                     <p><strong>Hornets:</strong> Spacecraft used by the crews. War vessels from the ten-year conflict.</p>
                     <p><strong>Houri:</strong> What Margaret is—a supernatural female being, not quite human.</p>
@@ -4181,7 +4206,7 @@ This mithermenic of a new mythology.
                     <p><strong>Novanissimus:</strong> What Roadstrum's ship reportedly becomes beyond Di Carissimus—a new star or explosion.</p>
 
                     <h2>O</h2>
-                    <p><strong>Onion self:</strong> Roadstrum's metaphor for his layered identity, shed layer by layer through the journey.</p>
+                    <p><strong><a href="#onion-self">Onion self.</a></strong> Roadstrum’s description of what he sheds on the way home and what he finds left of himself in Big Tulsa (7, 38, 101, 121).</p>
 
                     <h2>P</h2>
                     <p><strong>Plugged Nickel Bar:</strong> Bar in Big Tulsa where "all the important persons of World come at least once a day."</p>
@@ -4228,7 +4253,7 @@ This mithermenic of a new mythology.
                         <div class="verse-title">The Lay of Road-Storm from the ancient Chronicles</div>
                         <div class="verse-content">
 We give you here, Good Spheres and Cool-Boy Conicals,
-And pinnacled and parts impossible
+And perils pinnacled and parts impossible
 And every word of it the sworn-on Gosipel.
 
 Lend ear while things incredible we bring about
@@ -4436,7 +4461,7 @@ This mithermenic of a new mythology.
                         </div>
                         <div class="verse-source">— <em>Aliunde</em></div>
                     </div>
-                    <p style="margin-top: 1rem;"><em>Note: The final verse of the novel:</em></p>
+                    <p id="last-chantey" style="margin-top: 1rem;"><em>Closing verse (123)</em></p>
                     <div class="verse-block">
                         <div class="verse-content">
 Alas, we have the terminal report of him!
@@ -4476,9 +4501,9 @@ Make no mistake, this only seems
                     <p>— The mythology filter, Chapter I</p>
 
                     <div class="quote-block">
-                        "Oh, I know that, Puckett. But he tells it so much better than it happened!"
+                        “Oh, I know that, Puckett. But he tells it so much better than it happened! Listen how they did it, Puckett! Listen to how smart their leader was! Oh, if I could only have been there!”
                     </div>
-                    <p>— Roadstrum on hearing his own story at the High Liars Club, Chapter VII</p>
+                    <p>Roadstrum to Puckett, <a href="#alley-sally">High Liars Club</a>, Chapter VII (109).</p>
 
                     <div class="quote-block">
                         "An epic has already failed if it have an ending. I don't care how it ended the first time— it will not end the same now!"
@@ -4573,9 +4598,9 @@ Make no mistake, this only seems
 
                     <h2>On Peace and Endings</h2>
                     <div class="quote-block">
-                        "Peace is a fine word for the mob, but it will gag the one man in a million."
+                        “What was that word, Roadstrum? Peace? It’s a fine word for the mob, but it will gag the one man in a million.”
                     </div>
-                    <p>— Margaret foreshadowing Chapter VIII, Chapter III</p>
+                    <p>Margaret to Roadstrum, Chapter III (48). Compare <a href="#eye-at-home">Chapter VIII</a>.</p>
 
                     <div class="quote-block">
                         "Peace??— For me??— Roadstrum, man, it is yourself you are talking about. Let you not hang it around your own neck! I am great Road-Storm! Peace is for those of the other sort!"
@@ -4616,10 +4641,14 @@ Make no mistake, this only seems
             window.addEventListener('hashchange', openGuidePassage);
         });
 
+        function goToPassage(id) {
+            if (location.hash === '#' + id) openGuidePassage();
+            else location.hash = id;
+        }
+
         function openGuidePassage() {
-            if (!location.hash) return;
             let key;
-            try { key = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+            try { key = decodeURIComponent(location.hash.slice(1)) || 'introduction'; } catch { return; }
             const target = document.getElementById(key);
             const section = target?.closest('.content-section');
             if (!section) return;
@@ -4733,14 +4762,10 @@ Make no mistake, this only seems
                 item.addEventListener('click', function(e) {
                     e.preventDefault();
                     const target = this.dataset.target;
-                    const letter = this.dataset.letter;
                     
                     if (target) {
-                        navigateTo(target, letter);
+                        goToPassage(target);
                         
-                        // Update active state
-                        navItems.forEach(i => i.classList.remove('active'));
-                        this.classList.add('active');
                         
                         // Close mobile menu
                         document.getElementById('sidebar').classList.remove('open');
@@ -4804,22 +4829,29 @@ Make no mistake, this only seems
             
             // Chapters
             { type: 'Chapter', title: 'Chapter I: Lotophage', id: 'chapter-1', excerpt: 'The Lotus Eaters; always afternoon; Margaret the houri' },
-            { type: 'Chapter', title: 'Chapter II: Lamos', id: 'chapter-2', excerpt: 'The Laestrygonians; giants; tongues cut out; Hondstarfer' },
-            { type: 'Chapter', title: 'Chapter III: The Clashing Rocks', id: 'chapter-3', excerpt: 'Wandering rocks; space cattle; the Siren-Zo; the Dong button' },
-            { type: 'Chapter', title: 'Chapter IV: Roulettenwelt', id: 'chapter-4', excerpt: 'Gamblers\' world; streets paved with gold; Dobie\'s Hole' },
+            { type: 'Chapter', title: 'Chapter II: Lamos', id: 'chapter-2', excerpt: 'Laestrygonians, Bjorn, Valhalla, Hondstarfer' },
+            { type: 'Chapter', title: 'Chapter III: The Clashing Rocks', id: 'chapter-3', excerpt: 'Wandering rocks, space cattle, Vortex, Dobie’s Hole, Dong button' },
+            { type: 'Chapter', title: 'Chapter IV: Roulettenwelt', id: 'chapter-4', excerpt: 'Gamblers, Kentron-Kosmon, Atlas, Sireneca, Siren-Zo' },
             { type: 'Chapter', title: 'Chapter V: Polyphemia', id: 'chapter-5', excerpt: 'The Cyclops; dungeon; fattening; Esolog-9-Ex' },
             { type: 'Chapter', title: 'Chapter VI: Aeaea', id: 'chapter-6', excerpt: 'Circe; men turned to animals; the Songstress Murder' },
             { type: 'Chapter', title: 'Chapter VII: Guimbarde & Hell', id: 'chapter-7', excerpt: 'High Liars Club; Hellpepper Planet; Tiresias' },
             { type: 'Chapter', title: 'Chapter VIII: World', id: 'chapter-8', excerpt: 'Homecoming; Penny; the suitors; refusal of peace' },
             
             // Characters
-            { type: 'Character', title: 'Captain Roadstrum', id: 'captains-crew', excerpt: 'The protagonist; man in a million; from World' },
+            { type: 'Character', title: 'Captain Roadstrum', id: 'captain-roadstrum', excerpt: 'Great Road-Storm, Roadsty, Roadstorm, captain of the lead hornet, Odysseus' },
+            { type: 'Chapter VII', title: 'Alley-Sally at the High Liars Club', id: 'alley-sally', excerpt: 'Colonel, six-day war, Wamtangle, Roadstrum' },
+            { type: 'Odyssey Parallels', title: 'Roadstrum and Demodocus', id: 'roadstrum-demodocus', excerpt: 'Odysseus, Alcinous, Troy, Guimbarde Town, Alley-Sally' },
+            { type: 'Chapter II', title: 'The heroes’ disease', id: 'heroes-disease', excerpt: "Heroic fever, heroes' disease, precautions, Roadstrum, Bjorn" },
+            { type: 'Chapter VIII', title: 'Roadstrum’s eye', id: 'roadstrums-eye', excerpt: "Clamdigger, Vortex, right eye, pocket, pickled, Roadstrum's eye" },
+            { type: 'Themes', title: 'The Onion Self', id: 'onion-self', excerpt: 'Roadstrum, layers, giantizing' },
+            { type: 'Themes', title: 'The One Man in a Million', id: 'one-in-a-million', excerpt: 'Margaret, Roadstrum, peace' },
             { type: 'Character', title: 'Captain Puckett', id: 'captains-crew', excerpt: 'Captain from World; face like a coon' },
             { type: 'Character', title: 'Margaret the Houri', id: 'companions', excerpt: 'Immortal pleasure-woman; heartless; from Lotophage' },
             { type: 'Character', title: 'Deep John the Vagabond', id: 'companions', excerpt: 'The original old-time hobo; kept his tongue' },
             { type: 'Character', title: 'Hondstarfer', id: 'companions', excerpt: 'Bjorn\'s little boy; mechanically inclined; stone hammers' },
-            { type: 'Character', title: 'Crewman Bramble', id: 'captains-crew', excerpt: 'The fox; intellectual of the crew' },
+            { type: 'Character', title: 'Crewman Bramble', id: 'crewman-bramble', excerpt: 'The fox, intellectual of the crew' },
             { type: 'Character', title: 'Crewman Trochanter', id: 'captains-crew', excerpt: 'Crewman without peer; became a great stag' },
+            { type: 'Character', title: 'Crewman Clamdigger', id: 'crewman-clamdigger', excerpt: 'Injuries in the Vortex, junk hornet' },
             { type: 'Character', title: 'Bjorn', id: 'antagonists', excerpt: 'Leader of the Laestrygonian giants' },
             { type: 'Character', title: 'Aeaea', id: 'antagonists', excerpt: 'The singing witch; turns men to animals' },
             { type: 'Character', title: 'Tiresias', id: 'antagonists', excerpt: 'Blind Theban prophet; judge on Hellpepper' },
@@ -4865,29 +4897,36 @@ Make no mistake, this only seems
 
                 if (matches.length > 0) {
                     searchResults.innerHTML = matches.slice(0, 8).map(item => `
-                        <div class="search-result-item" data-target="${item.id}">
-                            <div class="search-result-category">${item.type}</div>
-                            <div class="search-result-title">${highlightMatch(item.title, query)}</div>
-                        </div>
+                        <button type="button" class="search-result-item" data-target="${item.id}">
+                            <span class="search-result-category">${item.type}</span><br>
+                            <span class="search-result-title">${highlightMatch(item.title, query)}</span>
+                        </button>
                     `).join('');
                     searchResults.classList.add('active');
 
                     // Add click handlers
                     searchResults.querySelectorAll('.search-result-item').forEach(item => {
                         item.addEventListener('click', function() {
-                            navigateTo(this.dataset.target);
+                            goToPassage(this.dataset.target);
                             searchResults.classList.remove('active');
                             searchInput.value = '';
                             
-                            // Update nav active state
-                            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-                            const navItem = document.querySelector(`.nav-item[data-target="${this.dataset.target}"]`);
-                            if (navItem) navItem.classList.add('active');
                         });
                     });
                 } else {
                     searchResults.innerHTML = '<div class="search-result-item"><div class="search-result-title">No results found</div></div>';
                     searchResults.classList.add('active');
+                }
+            });
+
+            searchResults.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    searchResults.classList.remove('active');
+                    searchInput.focus();
+                } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const next = e.key === 'ArrowDown' ? e.target.nextElementSibling : e.target.previousElementSibling;
+                    (next || searchInput).focus();
                 }
             });
 
@@ -4900,6 +4939,14 @@ Make no mistake, this only seems
 
             // Close on Escape
             searchInput.addEventListener('keydown', function(e) {
+                if (searchResults.classList.contains('active')) {
+                    const first = searchResults.querySelector('button');
+                    if (e.key === 'Enter') first?.click();
+                    if (e.key === 'ArrowDown' && first) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
                 if (e.key === 'Escape') {
                     searchResults.classList.remove('active');
                     this.blur();
@@ -4908,8 +4955,10 @@ Make no mistake, this only seems
         }
 
         function highlightMatch(text, query) {
-            const regex = new RegExp(`(${query})`, 'gi');
-            return text.replace(regex, '<strong style="color: var(--accent)">$1</strong>');
+            const start = text.toLowerCase().indexOf(query);
+            if (start === -1) return text;
+            const end = start + query.length;
+            return text.slice(0, start) + '<strong style="color: var(--accent)">' + text.slice(start, end) + '</strong>' + text.slice(end);
         }
 
         // ========================================
@@ -4969,12 +5018,8 @@ Make no mistake, this only seems
                     e.preventDefault();
                     const target = e.target.dataset.target;
                     if (target) {
-                        navigateTo(target);
+                        goToPassage(target);
                         
-                        // Update nav active state
-                        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
-                        const navItem = document.querySelector(`.nav-item[data-target="${target}"]`);
-                        if (navItem) navItem.classList.add('active');
                     }
                 }
             });
